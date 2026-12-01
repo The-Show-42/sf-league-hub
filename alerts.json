@@ -17,6 +17,22 @@
    "url": "desk"
   },
   {
+   "id": "trade-2027-1",
+   "at": "2026-12-01T06:21:23Z",
+   "kind": "trades",
+   "title": "TRADE ALERT: Morgan and John",
+   "body": "Morgan gets Jac Caglianone, Jordan Walker, 2027 Pick 13.12, 2027 Pick 21.03, 2027 Pick 21.05, 2028 Rd 14 (John), 2028 Rd 16 (John); John gets 2027 Pick 9.05, 2027 Pick 10.10, 2027 Pick 12.02, 2028 Rd 17 (Morgan), 2028 Rd 18 (Morgan)",
+   "url": "trades"
+  },
+  {
+   "id": "trade-2027-2",
+   "at": "2026-12-01T06:21:24Z",
+   "kind": "trades",
+   "title": "TRADE ALERT: Morgan and Preston",
+   "body": "Morgan gets Chandler Simpson, Cristopher Sánchez, 2027 Pick 18.03, 2027 Pick 19.04, 2028 Rd 18 (Preston); Preston gets 2027 Pick 9.09, 2027 Pick 14.04, 2028 Rd 21 (Morgan)",
+   "url": "trades"
+  },
+  {
    "id": "dl-2026-window",
    "at": "2026-12-01T15:00:00Z",
    "kind": "deadlines",
