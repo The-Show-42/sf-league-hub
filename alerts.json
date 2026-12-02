@@ -41,6 +41,14 @@
    "url": "offers"
   },
   {
+   "id": "trade-2027-3",
+   "at": "2026-12-02T23:25:53Z",
+   "kind": "trades",
+   "title": "TRADE ALERT: Paul and Preston",
+   "body": "Paul gets Mookie Betts, Luis Arraez, Jared Jones, Xavier Edwards; Preston gets Cam Schlittler",
+   "url": "trades"
+  },
+  {
    "id": "dl-2027-keepers-week",
    "at": "2027-02-22T16:00:00Z",
    "kind": "deadlines",

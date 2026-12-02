@@ -33,6 +33,18 @@
     "28:18:Preston"
    ],
    "id": "3f9065c5-7fcf-490d-a17d-2f967f90a032"
+  },
+  {
+   "trade_no": "2027-3",
+   "at": "2026-12-02T23:25:53Z",
+   "ids": [
+    "p:Mookie Betts",
+    "p:Luis Arraez",
+    "p:Jared Jones",
+    "p:Xavier Edwards",
+    "p:Cam Schlittler"
+   ],
+   "id": "c953f6f6-7991-4a84-8713-69656d6251d5"
   }
  ]
 }
