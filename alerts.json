@@ -49,6 +49,14 @@
    "url": "trades"
   },
   {
+   "id": "trade-2027-4",
+   "at": "2026-12-04T00:25:29Z",
+   "kind": "trades",
+   "title": "TRADE ALERT: Paul and Carter",
+   "body": "Paul gets Seiya Suzuki; Carter gets Mookie Betts",
+   "url": "trades"
+  },
+  {
    "id": "dl-2027-keepers-week",
    "at": "2027-02-22T16:00:00Z",
    "kind": "deadlines",
