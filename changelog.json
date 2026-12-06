@@ -930,5 +930,9 @@
 [
 "2026-12-06 01:16",
 "Quiet hours for phone alerts (the bell › Quiet hours). From 11 PM to 7 AM Central your alerts wait and arrive together at 7 AM as one \"While you were out\" alert. Trade offers and answers on your own deals still come through at night, and you can choose to let other managers' tags and messages through. It's on unless you turn it off, one device at a time. With that in place, the Hot Take Desk now answers in League Chat at any hour when you call on it."
+],
+[
+"2026-12-06 08:30",
+"Read-through fixes: the Playbook and Trade Offers say trades go on rosters within a few minutes at any hour (some places still said the next hourly update), the empty Trade Log says trades come from accepted offers, the Power Rankings say they update with every logged trade, the numbers cheat sheet says where the 2027 projection comes from, and the Resources description matches the page."
 ]
 ]
