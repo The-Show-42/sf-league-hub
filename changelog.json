@@ -802,5 +802,121 @@
 [
 "2026-11-26 19:05",
 "Trade Ideas fix: passing on a \"closest miss\" idea (the deal that works once a pick is added) now takes it off your list right away, and the next run won't bring the same deal back. Before, \"The price is too high\" saved but the deal kept reappearing."
+],
+[
+"2026-11-27 01:36",
+"The Sunday Rundown (Press Box › Hot Take Desk, and a line on Home). A weekly off-season recap every Sunday morning, December through the draft: the week in 30 seconds, your own week, trades with grades, the chat moment of the week, League Wire moves, Power Rankings movers and what's on the clock. First issue Sunday, December 6. New phone alert: The Sunday Rundown (off until you turn it on)."
+],
+[
+"2026-11-27 01:37",
+"Behind the scenes: a weekly hub health check every Sunday (every page at phone and computer size, every scheduled job, a fact check of the desk), and a commissioner view of which features teams are using."
+],
+[
+"2026-11-28 13:30",
+"Hot Take Desk: it reads the room now. A real question or a rough week gets a straight answer, banter gets banter, and trash talk still gets it back harder. It also keeps a list of every joke it has used on you for 60 days and won't repeat one, and it never invents a habit you don't have."
+],
+[
+"2026-11-29 18:29",
+"Off-Season Playbook (League Info › Playbook, or the new ? Help button at the top of every page). Seven short guides: make a trade, read the numbers, Keepers & Tiers, price draft picks, the chat and the desk, phone alerts, key dates and rules. Each has a 30-second version, a \"Your team\" box, and a numbers cheat sheet that explains every value and grade on the hub. \"Coach me\" on My Team opens your private line to the desk."
+],
+[
+"2026-11-29 18:30",
+"Trade Compare: \"Ask the desk about this deal\" sends the trade you've built to your private desk line. \"Share the trade card\" posts it in League Chat, the Trading Block or a private chat as a card showing what each team gets."
+],
+[
+"2026-11-29 18:31",
+"League Chat: edit your own message for 15 minutes after you send it (it shows a small \"edited\" tag)."
+],
+[
+"2026-11-29 18:32",
+"2027 positions: every player's position on the hub now follows Yahoo's rule from his 2026 games (5 starts or 10 games at a spot; 3 starts for SP, 5 relief appearances for RP). Alec Burleson is 1B only, Brendan Donovan 3B, Kyle Schwarber 1B."
+],
+[
+"2026-11-29 18:33",
+"Home your way. Customize Home: team order (league order or alphabetical, your team first), a Pages section you can move and fill with any page on the hub, and new sections to add: My Team, S&F Rankings top 10, The Desk, Playbook, Suggestion Box, Trading Block. Your hub also shows offers you sent that are waiting, and counts down to keepers."
+],
+[
+"2026-11-29 18:34",
+"Rulebook §9.2 rewritten: draft picks trade year for year. A 2027 pick only for a 2027 pick and a 2028 only for a 2028, so every team keeps the same number of picks each year. The trade tools already worked this way; the wording now matches."
+],
+[
+"2026-11-29 18:35",
+"Your alerts (the bell): a Clear all link, with a check so a stray tap does nothing."
+],
+[
+"2026-11-29 18:36",
+"League announcements (League Info › Announcements). The commissioner can send the league a message that pops up once the next time you open the hub, with an optional phone alert and a button to the page it's about."
+],
+[
+"2026-11-29 18:37",
+"My Blueprint, cleaned up. Every deal is a one-line card (who, you get, you give, both grades) that opens to the full trade. Each player shows his best three deals, and a \"How to read a deal\" key sits near the top."
+],
+[
+"2026-11-29 19:37",
+"Home: every Hall of Famer's plaque now has a spot on Home, newest class first (tap one for the player's page). Customize Home can move Pages above League Chat and the League Wire, and Your hub lines up in one row on computers."
+],
+[
+"2026-11-29 20:30",
+"Hot Take Desk and trades: the desk now uses the Trade Analyzer, the same grades as Trade Compare, when it judges a deal, and trade cards in the chat show each side's grade."
+],
+[
+"2026-11-30 04:15",
+"Hot Take Desk, league expert. Ask it for a fair offer and it builds a real one, checks it with the Trade Analyzer and shows it as a trade card with Open in Trade Compare. It can also compare players (three years of stats, the 2027 projection, every ranking) and list who's in the draft pool."
+],
+[
+"2026-12-01 01:24",
+"Power Rankings, My Blueprint, the mock draft and the desk now update with every trade (rosters and pick owners refresh on each publish). Fix: Trade History was blank on some devices."
+],
+[
+"2026-12-04 13:02",
+"Fix: the desk's takes on two overnight trades disappeared from the Trade Log when two updates ran at once. They're back, and updates can no longer overwrite each other."
+],
+[
+"2026-12-05 18:42",
+"Trade Compare: Build me a deal. Tap a player or pick on either team and the hub builds offers around it, graded for both sides. The Trade Builder buttons are tidier too: Send as a trade offer first, then Talk it over, Ask the desk and Share."
+],
+[
+"2026-12-05 18:43",
+"Trade Offers are private to the teams in them: the commissioner no longer has a view of other teams' offers. The \"Deal agreed\" alert and the offer card now say the same thing about when a deal reaches rosters."
+],
+[
+"2026-12-05 18:44",
+"2027 positions now show everywhere, including the Keeper Calculator and Power Rankings. A traded player leaves his old team's trading block and shared tiers right away."
+],
+[
+"2026-12-05 18:45",
+"S&F 2027 rankings: FantasyPros' 2027 consensus is in the formula as it fills in, with NBC and RotoWire. A list with fewer than 300 players only counts for the players it ranks."
+],
+[
+"2026-12-05 18:46",
+"Home and Resources: a link to the league's Discord server (trade alerts and chat), and Pitcher List's Top 200 starting pitchers for 2027 under Resources. Fix: the bottom bar on phones could sink off the screen after a zoom."
+],
+[
+"2026-12-05 20:34",
+"Trade Offers: every offer has \"Open in Trade Compare\" to see its grades and tweak it, and the page is sorted into Waiting on you, Waiting on the other side, Accepted, Passed and Ended. Offers a manager pulled back no longer show."
+],
+[
+"2026-12-05 20:35",
+"Player cards: tap a season in the stats table to see that year's splits: first and second half, home and away, against lefties and righties, and month by month (2024 to 2026)."
+],
+[
+"2026-12-05 20:36",
+"S&F Rankings: the list beside ours is now HarryKnowsBall for dynasty and RotoWire for redraft. NBC's Top 300 is updated to its November 25 edition."
+],
+[
+"2026-12-05 20:37",
+"Suggestion Box: when the commissioner rewords a rule suggestion for a vote, the original stays word for word beside his version, the suggester can be asked first (anonymous suggestions too), and the ballot says whose wording it is with the original a tap away."
+],
+[
+"2026-12-05 21:25",
+"Trades log themselves. When the last manager accepts an offer, the hub checks it, writes it to the Trade Log and gets the desk's takes within a couple of minutes, any hour of the day, and rosters, the TRADE ALERT graphic, phone alerts and Discord follow about five minutes later. Before, an accepted deal waited for the next hourly update between 7 AM and 9 PM."
+],
+[
+"2026-12-05 22:45",
+"Build me a deal, rebuilt. It always builds something now, at three prices: Most likely to get it done, Should get it done, and Worth a shot. Each manager's price follows how he has actually traded. It works when you put up your own player, between two other managers, on any mix of players and picks, and in three- and four-team deals (those are harder to build, and say so). A player a manager just traded for is priced by the hub until he puts him in a tier; a player he left off his shared tiers on purpose gets a massive-overpay offer instead of nothing."
+],
+[
+"2026-12-05 23:05",
+"Fix: Latest trades on Home counted every player and pick as its own trade (\"44 this off-season\" when there had been 7) and listed one piece per line. It now counts trades and shows each one whole. The Off-Season Playbook and How the Numbers Work are updated for everything added this week, and this change log is caught up from November 27."
 ]
 ]

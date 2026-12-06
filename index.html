@@ -1297,7 +1297,7 @@ function rsrcShort(kind, k){ const s = rsrcOf(kind, k);
   return s.k === "sf" ? "S&F" : `${s.short}${s.date ? ` (${mdShort(s.date)})` : ""}`; }
 // the live hub loads the outside lists (HarryKnowsBall, Fantrax, RotoWire...) only when someone picks one: rsrc.json
 let rsrcP = null;
-function loadRsrc(){ return rsrcP || (rsrcP = fetch("rsrc.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+function loadRsrc(){ return rsrcP || (rsrcP = fetch("rsrc.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(j => { ["dyn", "red"].forEach(kind => rsrcList(kind).forEach(s => { if (s.lazy && j[kind] && j[kind][s.k]) s.rows = eligRows(j[kind][s.k], 1, 3); })); })
   .catch(e => { rsrcP = null; throw e; })); }
 function rsrcRows(kind, k){ const s = rsrcOf(kind, k);
@@ -1582,7 +1582,7 @@ function pwTeaser(){
 }
 function hmTrades(){
   const tr = DATA.trades.filter(r => r[2] && r[4]); if (!tr.length) return "";
-  const groups = []; tr.forEach(r => { const k = (r[1] || "") + "|" + (r[0] || ""); let g = groups.find(x => x.k === k); if (!g) { g = {num:r[1], date:r[0], rows:[]}; groups.push(g); } g.rows.push(r); });
+  const groups = []; tr.forEach(r => { const k = (r[1] || "") + "|" + (r[0] || ""); let g = groups.find(x => x.k === k); if (!g) { g = {k, num:r[1], date:r[0], rows:[]}; groups.push(g); } g.rows.push(r); });
   return `<section class="panel"><h2 class="panel-h">Latest trades <span class="hint">${groups.length} this off-season</span></h2><div class="pad">${groups.reverse().slice(0, 3).map(g => `<p class="hm-tr"><b>Trade ${esc(g.num || "")}</b> <small>${esc(g.date || "")}</small><br>${g.rows.map(r => `${pName(r[2])} to ${who(r[4])}`).join(" &middot; ")}</p>`).join("")}<a class="mlink" href="#trades">Trade Log &rarr;</a></div></section>`;
 }
 function vHome(){
@@ -2410,7 +2410,7 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); else if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("ph-tap")) { e.preventDefault(); e.target.click(); } else if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.tx) { e.preventDefault(); openTrade(e.target.dataset.tx); } else if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.cmvp) { e.preventDefault(); openPop(cmvpExplain(e.target.dataset.cmvp)); } else if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.h2h) { e.preventDefault(); const [a, b] = e.target.dataset.h2h.split("|"); openH2H(a, b); } });
 // ---------- trade explanation pop-up (data: paths.json, loaded on first use) ----------
 let PATHS = null, pathsP = null;
-function loadPaths(){ return pathsP || (pathsP = fetch("paths.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PATHS = j)).catch(e => { pathsP = null; throw e; })); }
+function loadPaths(){ return pathsP || (pathsP = fetch("paths.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PATHS = j)).catch(e => { pathsP = null; throw e; })); }
 const f1 = x => (Math.round(x * 10) / 10).toFixed(1);
 const txPct = w => Math.round(w * 100) + "%";
 const fdate = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}); };
@@ -2526,8 +2526,8 @@ function lgmvpCard(g, i){
 
 // ---------- extras (extra.json: awards, schedule swap, category DNA, pickups; pvals.json: every player's value path) ----------
 let EX = null, exP = null, PV = null, pvP = null;
-function loadExtra(){ return exP || (exP = fetch("extra.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (EX = j)).catch(e => { exP = null; throw e; })); }
-function loadPV(){ return pvP || (pvP = fetch("pvals.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PV = j)).catch(e => { pvP = null; throw e; })); }
+function loadExtra(){ return exP || (exP = fetch("extra.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (EX = j)).catch(e => { exP = null; throw e; })); }
+function loadPV(){ return pvP || (pvP = fetch("pvals.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PV = j)).catch(e => { pvP = null; throw e; })); }
 const needEX = () => { if (EX) return true; const r0 = ROUTE; loadExtra().then(() => { if (ROUTE === r0) rerender(true); }).catch(() => {}); return false; };
 const xRec = r => `${r[0]}-${r[1]}-${r[2]}`;
 const xName = k => k.startsWith("~") ? k.slice(1) : (T[k] ? T[k].owner : k);
@@ -2903,7 +2903,7 @@ async function saveShot(btn){
 }
 // ---------- The S&F Gazette (gazette.json) ----------
 let GZ = null, gzP = null;
-function loadGZ(){ return gzP || (gzP = fetch("gazette.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (GZ = j)).catch(e => { gzP = null; throw e; })); }
+function loadGZ(){ return gzP || (gzP = fetch("gazette.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (GZ = j)).catch(e => { gzP = null; throw e; })); }
 const GZMON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const gzLabel = x => x.type === "preview" ? `${x.y} season preview` : x.type === "month" ? `${x.y} off-season &middot; ${GZMON[+x.m.slice(5) - 1]}` : x.type === "playoff" ? `${x.y} &middot; Week ${x.w} &middot; ${esc(x.tag)}` : `${x.y} &middot; Week ${x.w}`;
 const gzFile = x => x.type === "preview" ? `SF-Gazette-${x.y}-Season-Preview.png` : x.type === "month" ? `SF-Gazette-${x.m}-Off-Season.png` : `SF-Gazette-${x.y}-Week-${x.w}.png`;
@@ -3037,7 +3037,7 @@ function vKeepers(){
 }
 // ---------- Draft Analyzer (#draft-analyzer, data: draft_an.json from fb/draft/analyze.py) ----------
 let DA = null, daP = null;
-function loadDA(){ return daP || (daP = fetch("draft_an.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DA = j.picks ? {night: j} : j)).catch(e => { daP = null; throw e; })); }
+function loadDA(){ return daP || (daP = fetch("draft_an.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DA = j.picks ? {night: j} : j)).catch(e => { daP = null; throw e; })); }
 const daGain = g => g > 0 ? `<span class="up">+${g}</span>` : g < 0 ? `<span class="down">${g}</span>` : "0";
 const daGc = g => g[0] === "A" ? "gA" : g[0] === "B" ? "gB" : g[0] === "C" ? "gC" : "gD";
 const daRow = (r, mine) => `<tr class="${r.tag ? "da-" + r.tag : ""}"><td>${r.lab}</td><td class="l">${plBtn(r.n, r.mlb, r.pos, /SP|RP/.test(r.pos) ? "Pitcher" : "Hitter")}${r.tag ? ` <span class="pill da-t-${r.tag}">${r.tag === "steal" ? "Steal" : "Reach"}</span>` : ""}<span class="da-sub">${esc([r.pos, r.mlb, r.age ? "age " + r.age : ""].filter(Boolean).join(" · "))}</span>${mine && r.orig !== r.k ? `<span class="da-sub">pick from ${esc(r.orig)}</span>` : ""}</td>${mine ? "" : `<td>${tag(r.k)}${r.orig !== r.k ? `<small class="da-from">from ${esc(r.orig)}</small>` : ""}</td>`}<td>${r.br ?? "NR"}</td><td>${daGain(r.gain)}</td><td>${r.proj == null ? "&mdash;" : r.proj.toFixed(1)}</td></tr>`;
@@ -3110,7 +3110,7 @@ function daNight(){
       <p class="foot pad"><b>Board:</b> every ranked player who wasn't kept, ordered the way the Trade Analyzer values players (60% S&amp;F dynasty rank, 40% S&amp;F 2027 rank). <b>Spots:</b> the pick number among live picks minus his place on that board, capped at 60 either way; a player nobody ranked counts as &minus;60. Twenty-four spots either way (two rounds) is a steal or a reach. <b>2027 value:</b> his 2027 Steamer projection in S&amp;F value points, the same number the power rankings use. <b>Team grade:</b> half spots gained per pick, half projected 2027 value added, each against the rest of the league.</p></section>`;
 }
 let PW = null, pwP = null;
-function loadPW(){ return pwP || (pwP = fetch("power.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { for (const t of Object.values(j.kc || {})) eligRows(t.pl, 0, 1); return (PW = j); }).catch(e => { pwP = null; throw e; })); }
+function loadPW(){ return pwP || (pwP = fetch("power.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { for (const t of Object.values(j.kc || {})) eligRows(t.pl, 0, 1); return (PW = j); }).catch(e => { pwP = null; throw e; })); }
 const pwNm = n => n.replace(/\s*\((Batter|Pitcher)\)$/, "");
 function pwCard(k){
   const r = PW.rows.find(x => x.k === k), f1_ = v => v == null ? "&mdash;" : v.toFixed(1);
@@ -3170,7 +3170,7 @@ function xMeterHome(){
     <div class="pad"><div class="dl-hm">${H.teams.map(([k, v, o]) => `<div><span class="dv ${DLV[v]}">${v}</span>${who(nm(k))}<b>${Math.round(100 * o)}%</b></div>`).join("")}</div>
     ${mov.length ? `<p class="dl-hmv"><b>Biggest moves this week:</b> ${mov.map(([k, , , d]) => `${who(nm(k))} <span class="${d > 0 ? "up" : "dn"}">${d > 0 ? "&#9650;" : "&#9660;"} ${Math.abs(Math.round(100 * d))}</span>`).join(" &middot; ")}</p>` : ""}<p style="margin:8px 0 0"><a class="mlink" href="#deadline">Open The Deadline Meter &rarr;</a></p></div></section>`;
 }
-function loadDL(){ return dlP || (dlP = fetch("deadline.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DL = j)).catch(e => { dlP = null; throw e; })); }
+function loadDL(){ return dlP || (dlP = fetch("deadline.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DL = j)).catch(e => { dlP = null; throw e; })); }
 const DLV = {"Buy": "dv-b", "Lean buy": "dv-lb", "Stand pat": "dv-sp", "Lean sell": "dv-ls", "Sell": "dv-s"};
 function vDeadline(){
   const H = `<div class="sec-head"><div><h1>The Deadline Meter</h1><p>Buy, sell or stand pat, updated every week of the season up to the August 1 sell-by date. Each week the meter plays out the rest of the regular season thousands of times from each team&rsquo;s real weeks and real schedule, then makes the call. Pick any week of any season to see what it said then; every finished season is graded on what happened.</p></div></div>`;
@@ -3220,7 +3220,7 @@ function vDeadline(){
     ${calls}`;
 }
 let HOF = null, hofP = null;
-function loadHOF(){ return hofP || (hofP = fetch("hof.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (HOF = j)).catch(e => { hofP = null; throw e; })); }
+function loadHOF(){ return hofP || (hofP = fetch("hof.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (HOF = j)).catch(e => { hofP = null; throw e; })); }
 const hofW = n => ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"][n] || String(n);
 const hofCap = t => t[0].toUpperCase() + t.slice(1), hofTimes = n => n === 1 ? "once" : n === 2 ? "twice" : hofW(n) + " times", hofAnd = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const hofName = r => r.g === "m" ? xName(r.n) : r.n;
@@ -3382,7 +3382,7 @@ function plHardware(n, clean, ring, mvps){
 }
 // franchise award pop-up: the five most valuable hitters (pitchers) on that final roster each year he won (site/mvpx.json from tg/mgr.py)
 let MX = null, mxP = null;
-function loadMX(){ return mxP || (mxP = fetch("mvpx.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (MX = j)).catch(e => { mxP = null; throw e; })); }
+function loadMX(){ return mxP || (mxP = fetch("mvpx.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (MX = j)).catch(e => { mxP = null; throw e; })); }
 const hwStrip = x => x.replace(/\s*\((Batter|Pitcher)\)$/, "");
 function hwFranchise(G, n){
   const won = plMvps(n).filter(m => m[2] === G).sort((a, b) => a[0] - b[0]), lab = G === "B" ? "Franchise MVP" : "Franchise Cy Young", kind = G === "B" ? "hitters" : "pitchers";
@@ -3451,7 +3451,7 @@ function gSearch(raw){
 }
 // ---------- player stat pop-up (data: stats.json, loaded on first use) ----------
 let PST = null, pstP = null;
-function loadStats(){ return pstP || (pstP = fetch("stats.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PST = j)).catch(e => { pstP = null; throw e; })); }
+function loadStats(){ return pstP || (pstP = fetch("stats.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PST = j)).catch(e => { pstP = null; throw e; })); }
 const plNorm = s => String(s).replace(/\s*\((batter|pitcher)\)\s*$/i, "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.']/g, "").replace(/\b(jr|sr|ii|iii|iv)\b/g, "").replace(/[^a-z]+/g, " ").trim();
 const TEAMFIX = {AZ:"ARI", CHW:"CWS", KCR:"KC", SDP:"SD", SFG:"SF", TBR:"TB", WSN:"WSH", WAS:"WSH", OAK:"ATH",
   Diamondbacks:"ARI", "D-backs":"ARI", Braves:"ATL", Orioles:"BAL", "Red Sox":"BOS", Cubs:"CHC", "White Sox":"CWS", Reds:"CIN", Guardians:"CLE", Rockies:"COL", Tigers:"DET",
@@ -3479,7 +3479,7 @@ function plRanks(name){
 // ---------- split drill-down (Show, Nov 29 / Dec 5, queue 11): tap a season in the player card for its splits ----------
 // site/splits.json (tg/splits.py from the MLB pull) loads the first time a card opens; same columns as the season row.
 let SPL = null, SPL_IDS = null, splP = null;
-function loadSpl(){ return splP || (splP = fetch("splits.json?v=202612052245", {cache: "no-cache"}).then(r => r.ok ? r.json() : {p: {}}).then(j => { SPL = j; SPL_IDS = new Set(Object.keys(j.p || {})); return j; }).catch(() => { splP = null; SPL = {p: {}}; SPL_IDS = new Set(); return SPL; })); }
+function loadSpl(){ return splP || (splP = fetch("splits.json?v=202612052256", {cache: "no-cache"}).then(r => r.ok ? r.json() : {p: {}}).then(j => { SPL = j; SPL_IDS = new Set(Object.keys(j.p || {})); return j; }).catch(() => { splP = null; SPL = {p: {}}; SPL_IDS = new Set(); return SPL; })); }
 const splHas = (id, g, y) => !!(SPL && id && SPL.p[id] && SPL.p[id][g] && SPL.p[id][g][y]);
 const SPL_ROWS = [["preas", "First half"], ["posas", "Second half"], ["h", "Home"], ["a", "Away"], ["vl", "vs lefties"], ["vr", "vs righties"],
   ["m3", "March"], ["m4", "April"], ["m5", "May"], ["m6", "June"], ["m7", "July"], ["m8", "August"], ["m9", "September"], ["m10", "October"]];
@@ -3731,7 +3731,7 @@ function draftNeeds(key, year, label){
 }
 // ---------- Season Dashboard (data: season.json, built by fb/season/dash.py from the weekly Yahoo crawl) ----------
 let SD = null, sdP = null;
-function loadSD(){ return sdP || (sdP = Promise.all([fetch("season.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }), loadSty(), loadExtra()]).then(([j]) => (SD = j)).catch(e => { sdP = null; throw e; })); }
+function loadSD(){ return sdP || (sdP = Promise.all([fetch("season.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }), loadSty(), loadExtra()]).then(([j]) => (SD = j)).catch(e => { sdP = null; throw e; })); }
 const sdRec = r => `${r[0]}-${r[1]}-${r[2]}`;
 const sdPct = x => x.toFixed(3).replace(/^0/, "");
 const sdSign = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "&minus;" : "") + Math.abs(x).toFixed(d);
@@ -3870,7 +3870,7 @@ function sdCareer(){
 }
 // ---------- Draft History (data: draft_history.json, loaded on first visit) ----------
 let DHD = null, dhP = null;
-function loadDH(){ return dhP || (dhP = fetch("draft_history.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DHD = j)).catch(e => { dhP = null; throw e; })); }
+function loadDH(){ return dhP || (dhP = fetch("draft_history.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DHD = j)).catch(e => { dhP = null; throw e; })); }
 function vDraftHist(){
   if (!DHD) { loadDH().then(() => { if (ROUTE === "draft-history") rerender(true); }).catch(() => { const b = $("dhBody"); if (b) b.innerHTML = `<p class="empty">The draft history didn't load. Check your connection and refresh.</p>`; });
     return `<div class="sec-head"><div><h1>Draft History</h1><p>How every manager drafts, from every live pick since 2009.</p></div></div><div id="dhBody"><p class="empty">Loading the draft history&hellip;</p></div>`; }
@@ -4027,7 +4027,7 @@ function fillRankings(){
 let SR = null, srP = null;
 /* ---------- Player Stats (data: pstats.json, built by fb/rank/pstats.py): S&F categories by season, sortable, filtered by team and position ---------- */
 let PS = null, psP = null;
-function loadPS(){ return psP || (psP = fetch("pstats.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { eligRows(j.rows, 0, 2); return (PS = j); }).catch(e => { psP = null; throw e; })); }
+function loadPS(){ return psP || (psP = fetch("pstats.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { eligRows(j.rows, 0, 2); return (PS = j); }).catch(e => { psP = null; throw e; })); }
 const PSC = {h: [["PA",0,1],["R",1,1],["H",2,1],["HR",3,1],["RBI",4,1],["SB",5,1],["BB",6,1],["K",7,-1],["AVG",8,1],["OBP",9,1]],
              p: [["IP",0,1],["W",1,1],["H",2,-1],["BB",3,-1],["K",4,1],["ERA",5,-1],["WHIP",6,-1],["K/9",7,1],["BSV",8,-1],["SV+H",9,1]]};
 const PSPOS = {h: ["All","C","1B","2B","3B","SS","OF","DH"], p: ["All","SP","RP"]};
@@ -4060,7 +4060,7 @@ function fillPS(){
       <td>${r[3] != null ? r[3].toFixed(1) : "&mdash;"}</td><td>${r1(0.6 * VAL(r[6]) + 0.4 * VAL(r[7]))}</td>${C.map(c => `<td${S.sort === c[0] ? ' class="ps-c"' : ""}>${x ? f(c[0], x[c[1]]) : "&mdash;"}</td>`).join("")}</tr>`; }).join("") || `<tr><td colspan="14" class="empty">No players match.</td></tr>`;
   $("psN").textContent = `${L.length} ${S.grp === "h" ? (L.length === 1 ? "hitter" : "hitters") : (L.length === 1 ? "pitcher" : "pitchers")} \u00b7 ${S.yr === "p27" ? "2027 projection" : S.yr === "avg" ? "3-year average" : S.yr} \u00b7 S&F ${S.mode === "d" ? "dynasty" : "redraft"} rank`;
 }
-function loadSR(){ return srP || (srP = fetch("ranks.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SR = j)).catch(e => { srP = null; throw e; })); }
+function loadSR(){ return srP || (srP = fetch("ranks.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SR = j)).catch(e => { srP = null; throw e; })); }
 const srNm = n => esc(String(n).replace(" (Batter)", "")).replace(/ \(Pitcher\)$/, " <small>pitcher</small>");
 const srF1 = v => { v = Math.round(v * 10) / 10; return (v > 0 ? "+" : v < 0 ? "&minus;" : "") + Math.abs(v).toFixed(1); };
 // round each part to one decimal so the parts add up exactly to the rounded total (largest remainder)
@@ -4246,7 +4246,7 @@ function vDesk(){
 let BOOK = null;   // the record book; on the hub site it loads after the first screen (book_site.json), in the artifact it is inline
 const BOOK_N = 841;   // how many trades the book holds, for Home before the book arrives
 let bookP = null;
-function loadBook(){ return BOOK ? Promise.resolve(BOOK) : bookP || (bookP = fetch("book_site.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (BOOK = j)).catch(e => { bookP = null; throw e; })); }
+function loadBook(){ return BOOK ? Promise.resolve(BOOK) : bookP || (bookP = fetch("book_site.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (BOOK = j)).catch(e => { bookP = null; throw e; })); }
 const L = LEAGUE_;
 const PH = {"Show":"img/m/Show.jpg?v=58cc3733","Mosby":"img/m/Mosby.jpg?v=05867497","Justin":"img/m/Justin.jpg?v=2f74dbf9","John":"img/m/John.jpg?v=23ac631c","Doug":"img/m/Doug.jpg?v=a36af3cf","Carter":"img/m/Carter.jpg?v=3391b766","Morgan":"img/m/Morgan.jpg?v=302e35ad","Guy":"img/m/Guy.jpg?v=d972b96c","Travis":"img/m/Travis.jpg?v=366e7dd5","Preston":"img/m/Preston.jpg?v=c37463eb","Micah":"img/m/Micah.jpg?v=a5983192","Paul":"img/m/Paul.jpg?v=4282058c","logo":"img/m/logo.png?v=a02fbeb5","banner":"img/m/banner.png?v=a836b36f"};
 const ext = u => `href="${esc(u)}" target="_blank" rel="noopener"`;
@@ -4334,8 +4334,8 @@ function openKeeper(key, y, name, how){
 }
 // ---------- keeper value: the full MLB season behind a keeper's value points (data: keeper_lines.json) ----------
 let KVL = null, kvlP = null, XL = null, xlP = null;
-function loadXL(){ return xlP || (xlP = fetch("season_lines.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (XL = j)).catch(e => { xlP = null; throw e; })); }
-function loadKVL(){ return kvlP || (kvlP = fetch("keeper_lines.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (KVL = j)).catch(e => { kvlP = null; throw e; })); }
+function loadXL(){ return xlP || (xlP = fetch("season_lines.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (XL = j)).catch(e => { xlP = null; throw e; })); }
+function loadKVL(){ return kvlP || (kvlP = fetch("keeper_lines.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (KVL = j)).catch(e => { kvlP = null; throw e; })); }
 const kvBtn = (key, mode, items, label) => `<button type="button" class="pl" data-kvb="${esc(JSON.stringify({k: key, m: mode, i: items}))}">${esc(label || items[0][0])}</button>`;
 function kvBlock(name, y, v, key, mode, g){
   const b0 = KVL[`${name}|${y}`], b = g && b0 && b0.g !== g ? KVL[`${name} (${g === "p" ? "Pitcher" : "Batter"})|${y}`] : b0, d3 = x => x == null ? "&mdash;" : x.toFixed(3).replace(/^0/, ""), ip = o => `${Math.floor(o / 3)}.${o % 3}`;
@@ -4527,7 +4527,7 @@ function vFormerPage(slug){
 }
 // ---------- manager style: aggression, lazy meter, MLB comparison (data: style.json) ----------
 let STY = null, styP = null;
-function loadSty(){ return styP || (styP = fetch("style.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (STY = j)).catch(e => { styP = null; throw e; })); }
+function loadSty(){ return styP || (styP = fetch("style.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (STY = j)).catch(e => { styP = null; throw e; })); }
 const agLabel = v => v >= 75 ? "Gunslinger" : v >= 60 ? "Aggressive" : v > 40 ? "Balanced" : v > 25 ? "Conservative" : "Hands-off";
 const lzLabel = v => v >= 60 ? "Checked out" : v >= 40 ? "Coasting" : v >= 20 ? "Engaged" : "Locked in";
 const meter = (v, cls) => `<span class="meter ${cls}" title="${v}"><i style="--w:${v}%"></i></span>`;
@@ -4563,7 +4563,7 @@ function styleSection(key){
 }
 // ---------- season pop-up: the run and the roster (data: seasons_detail.json, loaded on first use) ----------
 let SDT = null, sdtP = null;
-function loadSeasons(){ return sdtP || (sdtP = fetch("seasons_detail.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SDT = j)).catch(e => { sdtP = null; throw e; })); }
+function loadSeasons(){ return sdtP || (sdtP = fetch("seasons_detail.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SDT = j)).catch(e => { sdtP = null; throw e; })); }
 function openSeason(key, y){
   const show = () => { openPop(seasonCard(key, y)); widenPop(); };
   if (SDT) return show();
@@ -4646,7 +4646,8 @@ function vMethods(){
       "Grades run 1 to 100. 50 is an even trade; 55 or better counts as a win, 45 or worse as a loss."]],
     ["m-analyzer", "Trade Analyzer", "trades", "The forward-looking tool for trades not yet made.", [
       "Each player is worth 60% dynasty rank + 40% 2027 rank on one curve, using the S&F Rankings unless a manager picks another source (FantasyPros, HarryKnowsBall, FantraxHQ, or for 2027 NBC or RotoWire) (rank 1 = 100, rank 25 = 67, rank 100 = 19, rank 200 = 4). A pick is worth the player you would expect at that slot after the 96 keepers.",
-      "Team score = best 8 keepers + 60% of the 2 NA-eligible keepers + 10% of everyone else + 2027 and 2028 draft capital. The grade is the change in team score: A+ is +15 or better, A +8, B+ +3, B within 3 points either way, C+ down to -8, C down to -15, D down to -20, F -20 or worse."]],
+      "Team score = best 8 keepers + 60% of the 2 NA-eligible keepers + 10% of everyone else + 2027 and 2028 draft capital. The grade is the change in team score: A+ is +15 or better, A +8, B+ +3, B within 3 points either way, C+ down to -8, C down to -15, D down to -20, F -20 or worse.",
+      "<b>Build me a deal</b> (Trade Compare) builds three offers around whatever you tap, at three prices. For each other manager the hub works out what he would need to come out ahead by to say yes: the Keepers &amp; Tiers price of the best player he gives up (Tier 2 +10, Tier 3 +2, Tier 4 0, and +20 for a player he left off the tiers he shares), moved up or down by as much as 3 points by his average at-the-time grade in his last 30 off-season deals (under 8 deals, no change). <b>Should get it done</b> just clears that, <b>Most likely to get it done</b> is 6 points past it, and <b>Worth a shot</b> is up to 8 short while he still grades a B. Your side has no floor, so an offer always shows. A player a manager traded for after he last saved his tiers is priced on the hub's guess until he saves them again. It uses only the tiers a manager shares, never his private keepers or tiers. Deals with three or four teams are built the same way but are rougher: treat them as a starting point."]],
     ["m-mgr", "Manager ratings", "managers", "How each man ran his team, season by season and career.", [
       "Every manager is compared with the rest of the league that season in five parts: <b>Results 40%</b> (winning percentage plus playoff, semifinal, final and title boosts), <b>Trades 20%</b> (net value from that season's trades), <b>Draft 15%</b> (picks from round 9 on against what the slot usually returns), <b>Waivers 15%</b> (value from pickups while on the roster) and <b>Keepers 10%</b> (the keepers chosen against the best group he could have kept)."]],
     ["m-moy", "Manager of the Year", "season", "A simulated vote, built to reward improvement and good managing.", [
@@ -4713,7 +4714,7 @@ function vHistory(){
 }
 let RULES = null, rulesP = null;   // the live hub loads the rulebook when Rules opens (rules.json)
 function vRules(){
-  if (!RULES) { rulesP = rulesP || fetch("rules.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { RULES = j; if (ROUTE === "rules") rerender(true); }).catch(() => { rulesP = null; });
+  if (!RULES) { rulesP = rulesP || fetch("rules.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { RULES = j; if (ROUTE === "rules") rerender(true); }).catch(() => { rulesP = null; });
     return `<div class="sec-head"><div><h1>Constitution &amp; Bylaws</h1></div></div><p class="empty">Loading&hellip;</p>`; }
   const R = RULES, FB = "https://www.facebook.com/groups/430643753618118/posts/";
   const fmt = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}); };
@@ -4732,7 +4733,7 @@ function vRules(){
 let CHANGES = null, chP = null;   // [Central time "YYYY-MM-DD HH:MM", what changed]; the live hub loads it with Resources (changelog.json)
 const clDay = w => new Date(w.slice(0, 10) + "T12:00:00").toLocaleDateString("en-US", {month: "short", day: "numeric"});
 function changeLog(){
-  if (!CHANGES) { chP = chP || fetch("changelog.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { CHANGES = j; if (ROUTE === "resources") rerender(true); }).catch(() => { chP = null; });
+  if (!CHANGES) { chP = chP || fetch("changelog.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { CHANGES = j; if (ROUTE === "resources") rerender(true); }).catch(() => { chP = null; });
     return `<section class="panel" id="changelog"><h2 class="panel-h">Hub change log</h2><p class="empty">Loading&hellip;</p></section>`; }
   const byDay = {}; CHANGES.slice().sort((a, b) => b[0].localeCompare(a[0])).forEach(([t, txt]) => (byDay[t.slice(0, 10)] = byDay[t.slice(0, 10)] || []).push([t.slice(11), txt]));
   const dfmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric", year: "numeric"});
@@ -4810,25 +4811,29 @@ function vPlaybook(){
   <nav class="pb-toc" aria-label="Guides">${PB_G.map(g => `<a href="#playbook-${g[0]}"><i aria-hidden="true">${g[1]}</i><span><b>${g[2]}</b><small>${g[3]}</small></span></a>`).join("")}</nav>
   ${G("trade", 1, "Make a trade", "30-second version", `<p class="pad pb-lead">Every off-season trade happens on the hub. Agreed on the hub = official (rule 9.3).</p>` + steps([
     `<p><b>Find a partner.</b> Start with <b>Trade Ideas</b> on My Blueprint: deals the hub thinks both teams would take. Or check the <b>Trading Block</b> and other teams' shared tiers for who's for sale.</p><p>${pbBtn("blueprint", "Trade Ideas")} ${pbBtn("block", "Trading Block", 1)}</p>`,
-    `<p><b>Build it in Trade Compare.</b> Pick the teams and tap the players and picks moving. The hub grades both sides as you go and checks that draft picks stay even.</p><p>${pbBtn("compare", "Trade Compare")}</p>`,
+    `<p><b>Build it in Trade Compare.</b> Pick the teams and tap the players and picks moving. The hub grades both sides as you go and checks that draft picks stay even.</p><p><b>Not sure what it takes?</b> Tap the one player or pick you want (or one of yours you'd move) and hit <b>Build me a deal</b>. The hub builds three offers around it: most likely to get it done, should get it done, and worth a shot.</p><p>${pbBtn("compare", "Trade Compare")}</p>`,
     `<p><b>Check the grade.</b> A or B for both sides means a fair deal someone will actually accept. A lopsided A+ for you usually gets a Pass. <a href="#playbook-numbers">What the grades mean</a></p>`,
     `<p><b>Send it.</b> Tap <b>Send as a trade offer</b>. Sending is your yes. The other manager gets a phone alert and can Accept, Counter or Pass.</p>`,
-    `<p><b>Accepted = done.</b> When every team accepts, it's official, and it goes on the Trade Log, rosters and draft boards ${INSTANT ? "within a few minutes, any hour" : "at the next hourly update (7 AM to 9 PM)"}. Nothing to send to Show.</p><p>${pbBtn("my-offers", "My offers", 1)}</p>`]) + pbYou("trade") + more(`<ul class="pb-ul">
+    `<p><b>Accepted = done.</b> When every team accepts, it's official, and it goes on the Trade Log, rosters and draft boards ${INSTANT ? "within a few minutes, any hour" : "at the next hourly update (7 AM to 9 PM)"}. The league gets a TRADE ALERT on the hub and in Discord with the desk's take. Nothing to send to Show.</p><p>${pbBtn("my-offers", "My offers", 1)}</p>`]) + pbYou("trade") + more(`<ul class="pb-ul">
+      <li><b>Build me a deal:</b> it always builds something, even for a player who isn't for sale (that one shows as a massive overpay). Each manager's price follows how he has traded before. It also works between two other teams, so you can see what a deal you're not in might cost.</li>
+      <li><b>Track your offers:</b> Trade Offers sorts them into Waiting on you, Waiting on the other side, Accepted, Passed and Ended. Every offer has <b>Open in Trade Compare</b> to see the grades or build a counter.</li>
+      <li><b>Second opinion:</b> <b>Ask the desk</b> in Trade Compare sends the deal to your private desk line.</li>
       <li><b>Counter:</b> change the pieces and send it back. The countering manager has said yes to his version; the other side just accepts.</li>
-      <li><b>3 or more teams:</b> add teams in Trade Compare and set where each piece goes. It's agreed when every team except the sender accepts.</li>
+      <li><b>3 or more teams:</b> add teams in Trade Compare and set where each piece goes. It's agreed when every team except the sender accepts. Build me a deal works here too, but these are harder to build: treat what it gives you as a starting point.</li>
       <li><b>Picks stay even:</b> each team gives as many picks as it gets, year by year. Trade Compare won't let you send until they're even and tells you what's missing.</li>
       <li><b>Offers stay open</b> until someone answers, you cancel it, a player in it is traded elsewhere (it cancels itself and both sides are told), or keepers come due Mar 1.</li>
       <li><b>Talk first:</b> "Talk it over" in Trade Compare drops the deal into a private chat. Anyone you send it to can tap <b>Open in Trade Compare</b> to load it.</li></ul>`) + pbCoach())}
-  ${G("numbers", 2, "Read the numbers", "Cheat sheet", `<p class="pad pb-lead">Five numbers run the whole hub. Here's what each one means and what counts as good.</p>${CHEAT()}` + more(`<p><b>Why a player can look different on two pages:</b> S&amp;F value is what already happened; the projection is next year. A player can have a big 2026 and a smaller 2027 projection (age, playing time), or the other way around.</p><p>Every number explained, with the math: <a href="#methods">How the Numbers Work</a>.</p>`))}
+  ${G("numbers", 2, "Read the numbers", "Cheat sheet", `<p class="pad pb-lead">Five numbers run the whole hub. Here's what each one means and what counts as good.</p>${CHEAT()}` + more(`<p><b>Why a player can look different on two pages:</b> S&amp;F value is what already happened; the projection is next year. A player can have a big 2026 and a smaller 2027 projection (age, playing time), or the other way around.</p><p>Every number explained, with the math: <a href="#methods">How the Numbers Work</a>.</p><p><b>Dig into a player:</b> tap any player's name for his card, then tap a season in the stats table for that year's splits: halves, home and away, against lefties and righties, and by month.</p><p><b>Second opinions:</b> the S&amp;F Rankings page shows HarryKnowsBall beside our dynasty list and RotoWire beside our 2027 list, and every ranked list has a Ranked by picker for the outside lists.</p>`))}
   ${G("keepers", 3, "Set keepers &amp; trade tiers", "30-second version", steps([
     `<p><b>Star your 8 keepers</b> (plus up to 2 NA prospects) in My Team › Keepers &amp; Tiers. Only you can see them, and you can change them until keepers are due <b>Mon Mar 1, 12:01 AM CT</b>.</p><p>${pbBtn("setup", "Keepers &amp; Tiers")}</p>`,
     `<p><b>Give players a tier.</b> Tier 1 never gets offered; Tier 4 is your sale rack. Leave a player at — if he's not for sale.</p>`,
     `<p><b>Pick what you need</b> (positions or draft picks). Trade Ideas only shows deals that bring those back.</p>`,
-    `<p><b>Choose who sees your tiers.</b> Shared tiers become your Trading Block and get you more ideas from other teams. Tier 1 is always yours alone.</p>`]) + pbYou("keepers"))}
+    `<p><b>Choose who sees your tiers.</b> Shared tiers become your Trading Block and get you more ideas from other teams. Tier 1 is always yours alone.</p>`,
+    `<p><b>Keep it current.</b> After you trade for a player, come back and give him a tier. Until you do, the hub prices him on its own when other managers build deals. A player you had and left off your shared tiers reads as not for sale.</p>`]) + pbYou("keepers"))}
   ${G("picks", 4, "Price draft picks", "30-second version", `<div class="pad pb-txt"><p><b>Picks are lottery tickets.</b> A 9th-round pick averages about <b>3 points</b> in its first season. The best ones turn into keepers; most don't.</p><p><b>Use them to close gaps</b>, not as the main piece. Picks must stay even each year (rule 9.2), so a pick usually moves as a swap: your earlier pick for their later one.</p><p><b>Rounds 25–26 can't be traded</b>: they're NA keeper spots.</p></div>` + pbYou("picks"))}
-  ${G("chat", 5, "Chat &amp; the desk", "30-second version", `<div class="pad pb-txt"><p><b>Tag someone:</b> type @ and pick a name; they get an alert. <b>@everyone</b> tags the whole league (3 a day).</p><p><b>Trades in chat:</b> any message laying out a deal has an <b>Open in Trade Compare</b> button.</p><p><b>The desk:</b> tag a personality or ask <b>@Desk</b>. Real questions get real answers; trash talk gets roasted.</p><p><b>Get coached:</b> your private line to the desk (🎙️ The Desk) can see your own keepers, tiers and blueprint. Ask it what to do with your team.</p></div>` + pbCoach())}
+  ${G("chat", 5, "Chat &amp; the desk", "30-second version", `<div class="pad pb-txt"><p><b>Tag someone:</b> type @ and pick a name; they get an alert. <b>@everyone</b> tags the whole league (3 a day).</p><p><b>Trades in chat:</b> any message laying out a deal has an <b>Open in Trade Compare</b> button.</p><p><b>The desk:</b> tag a personality or ask <b>@Desk</b>. Real questions get real answers; trash talk gets roasted.</p><p><b>Get coached:</b> your private line to the desk (🎙️ The Desk) can see your own keepers, tiers and blueprint. Ask it what to do with your team.</p><p><b>Discord:</b> every TRADE ALERT also posts in the league's Discord server (link on Home and in Resources).</p></div>` + pbCoach())}
   ${G("alerts", 6, "Phone alerts", "30-second version", `<div class="pad pb-txt"><p>Tap the bell, then <b>Turn on alerts</b>. On iPhone, add the hub to your Home Screen first (Share › Add to Home Screen). Pick what you want: offers, trade ideas, your players on the League Wire, chat tags. Offers sitting unanswered is how deals die, so at least turn on offers.</p></div>`)}
-  ${G("dates", 7, "Key dates &amp; rules", "30-second version", `<div class="pad pb-txt"><p><b>Dec 1:</b> trade window opens. <b>Mon Mar 1, 12:01 AM CT:</b> keepers due, open offers close. <b>Sun Mar 14, 8 PM CT:</b> draft.</p><p><b>Keep 8</b> plus up to 2 NA prospects (151 or fewer career at-bats, 51 or fewer innings). <b>Off-season trades</b> are made only on the hub and are official once accepted (9.3). <b>Picks stay even</b> in every trade (9.2). Only players on your final roster can be traded (9.1).</p><p>${pbBtn("rules", "Full rulebook", 1)}</p></div>`)}`;
+  ${G("dates", 7, "Key dates &amp; rules", "30-second version", `<div class="pad pb-txt"><p><b>Dec 1:</b> trade window opens. <b>Mon Mar 1, 12:01 AM CT:</b> keepers due, open offers close. <b>Sun Mar 14, 8 PM CT:</b> draft.</p><p><b>Keep 8</b> plus up to 2 NA prospects (151 or fewer career at-bats, 51 or fewer innings). <b>Off-season trades</b> are made only on the hub and are official once accepted (9.3). <b>Picks stay even</b> in every trade (9.2). Only players on your final roster can be traded (9.1).</p><p><b>Want a rule changed, or have a hub idea?</b> Put it in the Suggestion Box, with your name or anonymously. Rule votes run 72 hours on the hub and are official.</p><p>${pbBtn("rules", "Full rulebook", 1)} ${pbBtn("suggest", "Suggestion Box", 1)}</p></div>`)}`;
 }
 const pbMo = {Dec: "December", Jan: "January", Feb: "February", Mar: "March"};
 async function fillPlaybook(){
@@ -5954,7 +5959,7 @@ const myKeepSet = () => { const pl = cache.team[ME].players, na = keeperPlan(pl)
 
 // ----- My Team > Keepers & Tiers: the setup (also screen 2 of claiming a team) -----
 function vSetup(){
-  const H = `<div class="sec-head"><div><h1>Keepers &amp; Tiers</h1><p>If you had to submit today: star your 8 keepers, then give any player you'd move a trade tier. Your keepers stay private. Your tiers can be shown to the league, and the hub builds trade ideas from them every hour.</p></div></div>`;
+  const H = `<div class="sec-head"><div><h1>Keepers &amp; Tiers</h1><p>If you had to submit today: star your 8 keepers, then give any player you'd move a trade tier. Your keepers stay private. Your tiers can be shown to the league, and the hub builds trade ideas from them within a few minutes of a save.</p></div></div>`;
   return H + `<div class="stack" id="suWrap"><p class="empty">Loading&hellip;</p></div>`;
 }
 async function fillSetup(){
@@ -5994,7 +5999,7 @@ function suHtml(){
     <div class="chips">${TPOS.map(x => `<button type="button" class="chip" data-suneed="${x}" aria-pressed="${S.needs.has(x)}">${x}</button>`).join("")}</div></div></section>`;
   return first + ctl + table + imp + suSave();
 }
-const suSave = () => `<section class="panel"><div class="kp-b"><button type="button" class="savebtn" data-susave>${ui.su.saved ? "Save changes" : "Save my setup"}</button>${ui.suFirst ? ` <button type="button" class="my-lk" data-suskip>Skip for now</button>` : ""}<span class="note">Trade ideas update within the hour after you save.</span></div><p class="my-err pad" id="suErr" role="alert"></p></section>`;
+const suSave = () => `<section class="panel"><div class="kp-b"><button type="button" class="savebtn" data-susave>${ui.su.saved ? "Save changes" : "Save my setup"}</button>${ui.suFirst ? ` <button type="button" class="my-lk" data-suskip>Skip for now</button>` : ""}<span class="note">Trade ideas update a few minutes after you save.</span></div><p class="my-err pad" id="suErr" role="alert"></p></section>`;
 async function suSaveNow(){
   const S = ui.su, e = $("suErr"), b = document.querySelector("[data-susave]");
   if (S.on && S.keep.size !== 8) { if (e) e.textContent = `Star exactly 8 keepers (you have ${S.keep.size}).`; return; }
@@ -6005,7 +6010,7 @@ async function suSaveNow(){
     MYSU = setup; MYKEEP = S.on ? [...S.keep] : []; S.saved = true; mySuP = Promise.resolve();
     if (KEEPS) KEEPS[ME] = {team: ME, posted: MYKEEP.length > 0, updated_at: new Date().toISOString()};
     BLOCK = null; tpubLoad(); IDEAS = undefined; const was = ui.suFirst; ui.suFirst = false;
-    toast("Saved. Your trade ideas update within the hour."); if (was) go("team-" + ME.toLowerCase()); else fillSetup(); }
+    toast("Saved. Your trade ideas update in a few minutes."); if (was) go("team-" + ME.toLowerCase()); else fillSetup(); }
   catch (x) { if (e) e.textContent = x.message; if (b) b.disabled = false; }
 }
 
@@ -6234,7 +6239,7 @@ function agreedWhen(){ if (INSTANT) return "within a few minutes";
 const STLAB = {open: "Open", get agreed(){ return `Agreed: official now; goes on rosters ${agreedWhen()}${INSTANT ? "" : " (updates run hourly, 7 AM to 9 PM)"}`; }, passed: "Passed", canceled: "Canceled", closed: "Closed when keepers came due", logged: "Done: on the Trade Log", voided: "Voided by the commissioner"};
 // ---------- My Blueprint (private: each manager sees only his own, from the hub server) and Scouting Reports (public) ----------
 let BPD = null, BPERR = "", SCT = null, sctP = null;
-function loadSct(){ return sctP || (sctP = fetch("scout.json?v=202612052245", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SCT = j)).catch(e => { sctP = null; throw e; })); }
+function loadSct(){ return sctP || (sctP = fetch("scout.json?v=202612052256", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SCT = j)).catch(e => { sctP = null; throw e; })); }
 const bpNum = v => (v > 0 ? "+" : v < 0 ? "&minus;" : "") + Math.abs(v).toFixed(1);
 const bpList = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const bpGr = g => `<b class="bp-gr${/^A/.test(g) ? " a" : ""}">${g}</b>`;
@@ -6319,7 +6324,7 @@ function bpHtml(b){
         <details class="bp-more"><summary>More numbers</summary><dl class="bp-facts">${[facts[1], facts[3], facts[4]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl><p class="bp-why">2027 value: your keepers plus your 2027 picks, in S&amp;F value points (the Power Rankings number). Win-now and Future: where your team ranks on this season alone and on the years after.</p></details></div></div></section>
     <section class="panel bp-key"><h2 class="panel-h">How to read a deal</h2><div class="pad"><div class="dl-c dl-demo"><div class="dl-sum"><span class="dl-w"><b>Team</b></span><span class="dl-l"><span><i>You get</i> his player or picks</span><span><i>You give</i> yours</span></span><span class="dl-g"><span>You ${bpGr("A")}</span><span>Him ${bpGr("B+")}</span></span></div></div>
       <p class="bp-why">The letters are each side's Trade Analyzer grade: <b>A+ / A</b> a big win, <b>B+</b> a small win, <b>B</b> about even, <b>C</b> or worse a loss. A deal only shows up here if <b>both</b> sides come out ahead, so the other manager has a reason to say yes. Tap a card to see the full trade, why it works, and to send it.</p></div></section>
-    ${b.k === ME && !(IDEAS && IDEAS.sell) && Date.now() < KEEP_DUE ? `<p class="bp-lock">&#9733;&#xFE0E; <span><b>Set your trade tiers</b> in <a href="#setup">Keepers &amp; Tiers</a> and the trades below are replaced by ideas matched to your tiers and every other team's, updated every hour.</span></p>` : ""}
+    ${b.k === ME && !(IDEAS && IDEAS.sell) && Date.now() < KEEP_DUE ? `<p class="bp-lock">&#9733;&#xFE0E; <span><b>Set your trade tiers</b> in <a href="#setup">Keepers &amp; Tiers</a> and the trades below are replaced by ideas matched to your tiers and every other team's, updated a few minutes after anyone saves.</span></p>` : ""}
     <section class="panel"><h2 class="panel-h">Your plan, step by step <span class="hint">trade window opens Dec 1</span></h2><div class="pad"><ol class="bp-steps">${steps.join("")}</ol></div></section>
     <details class="panel bp-howp"><summary class="panel-h">How this is built</summary><div class="pad bp-how"><p><b>Likely 8.</b> The Off-Season Planner's 8 by S&amp;F value and the 2027 Power Rankings' 8 by projection. Players in both are locks; when they disagree, the hub ranks the rest by their average spot on the two lists.</p>
       <p><b>Prices.</b> Every trade where one side got only players and the other only picks, since 2009, priced per point of the player's last two seasons. A player his owner can't keep goes at the league median (or the seller's own median, if higher); a close call at the top quarter. Picks are valued by what each round has produced in S&amp;F drafts.</p>
@@ -7186,7 +7191,7 @@ else setStatus(false, "Rosters, ranks, picks and trades as of " + DATA.asOf);
 // 15 minutes while it's open) checks version.json: a newer hub reloads right away, unless something is being typed, then a
 // "tap to refresh" bar waits. Coming back also refreshes the live parts at once (Trade Talk, unread counts, reactions, offers).
 // In the app, pulling down from the top of any page reloads it, like Safari's pull to refresh.
-const BUILD = "202612052245";
+const BUILD = "202612052256";
 let hidAt = 0, updShown = false;
 async function newBuild(){
   try { const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}); if (!r.ok) return false; const j = await r.json(); return !!j.b && j.b !== BUILD; }
