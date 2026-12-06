@@ -73,6 +73,14 @@
    "url": "trades"
   },
   {
+   "id": "trade-2027-7",
+   "at": "2026-12-06T00:25:56Z",
+   "kind": "trades",
+   "title": "TRADE ALERT: Show and Carter",
+   "body": "Show gets Ben Rice, 2027 Pick 10.04, 2028 Rd 10 (Carter); Carter gets William Contreras, Vladimir Guerrero Jr., 2027 Pick 13.05, 2028 Rd 13 (Show)",
+   "url": "trades"
+  },
+  {
    "id": "dl-2027-keepers-week",
    "at": "2027-02-22T16:00:00Z",
    "kind": "deadlines",
