@@ -568,10 +568,6 @@
 "Off-Season Planner: trade targets, trade chips and trade partners now leave out every team's likely 8 (the same keeper call My Blueprint and the mock draft use), so a player his owner will almost surely keep on projection is no longer listed as available. How the Numbers Work: new My Blueprint and Scouting Reports section. Home: one Customize Home button instead of two."
 ],
 [
-"2026-11-18 09:40",
-"Home decluttered: your own strip at the top once you claim your team (My Blueprint, offers waiting on you, unread Trade Talk, your team page), six quick links with the rest under All pages, Milestone Watch shows the five closest with the rest one tap away, the team directory moved to Rosters, and phones skip the banner's blurb and stat tiles. Draft capital is now one number everywhere (every 2027 and 2028 pick on the S&F value scale); the Power Rankings call their part 2027 picks, in value points. The Planner's rank is now the S&F value rank, and its keepers are the likely 8 with close calls marked. The Draft Analyzer opens on the 2027 mock. The Gazette has its first playoff issue: the 2026 championship. The Week 22 issue's dates are corrected to Aug. 24-30."
-],
-[
 "2026-11-18 08:40",
 "Ranked by picker lined up on phones: Dynasty and 2027 side by side, each label over its menu. Rosters: the team directory's notes fold with the directory."
 ],
@@ -582,6 +578,10 @@
 [
 "2026-11-18 09:30",
 "The Gazette's front page reworked: a slightly smaller centered headline, the deck centered on one line under it with a rule, a column rule between the story and the sidebar, the standings or ledger right under the story instead of pinned to the bottom, box labels that no longer break titles in two, and the playoff bracket as a four-box grid. Every issue fits the page."
+],
+[
+"2026-11-18 09:40",
+"Home decluttered: your own strip at the top once you claim your team (My Blueprint, offers waiting on you, unread Trade Talk, your team page), six quick links with the rest under All pages, Milestone Watch shows the five closest with the rest one tap away, the team directory moved to Rosters, and phones skip the banner's blurb and stat tiles. Draft capital is now one number everywhere (every 2027 and 2028 pick on the S&F value scale); the Power Rankings call their part 2027 picks, in value points. The Planner's rank is now the S&F value rank, and its keepers are the likely 8 with close calls marked. The Draft Analyzer opens on the 2027 mock. The Gazette has its first playoff issue: the 2026 championship. The Week 22 issue's dates are corrected to Aug. 24-30."
 ],
 [
 "2026-11-18 10:35",
@@ -922,5 +922,13 @@
 [
 "2026-12-06 00:30",
 "Trade Offers: each group (Waiting on you, Waiting on the other side, Accepted, Passed, Ended) folds with the arrow in its title, and the hub remembers which ones you folded."
+],
+[
+"2026-12-06 01:15",
+"Build me a deal fix: when you put up your own player, the offers no longer have you sending your better draft picks along with him. The hub now only changes what comes back to you, in deals of any size."
+],
+[
+"2026-12-06 01:16",
+"Quiet hours for phone alerts (the bell › Quiet hours). From 11 PM to 7 AM Central your alerts wait and arrive together at 7 AM as one \"While you were out\" alert. Trade offers and answers on your own deals still come through at night, and you can choose to let other managers' tags and messages through. It's on unless you turn it off, one device at a time. With that in place, the Hot Take Desk now answers in League Chat at any hour when you call on it."
 ]
 ]
