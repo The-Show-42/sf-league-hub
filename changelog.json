@@ -916,7 +916,11 @@
 "Build me a deal, rebuilt. It always builds something now, at three prices: Most likely to get it done, Should get it done, and Worth a shot. Each manager's price follows how he has actually traded. It works when you put up your own player, between two other managers, on any mix of players and picks, and in three- and four-team deals (those are harder to build, and say so). A player a manager just traded for is priced by the hub until he puts him in a tier; a player he left off his shared tiers on purpose gets a massive-overpay offer instead of nothing."
 ],
 [
-"2026-12-05 23:05",
+"2026-12-05 22:56",
 "Fix: Latest trades on Home counted every player and pick as its own trade (\"44 this off-season\" when there had been 7) and listed one piece per line. It now counts trades and shows each one whole. The Off-Season Playbook and How the Numbers Work are updated for everything added this week, and this change log is caught up from November 27."
+],
+[
+"2026-12-06 00:30",
+"Trade Offers: each group (Waiting on you, Waiting on the other side, Accepted, Passed, Ended) folds with the arrow in its title, and the hub remembers which ones you folded."
 ]
 ]
