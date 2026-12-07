@@ -942,5 +942,9 @@
 [
 "2026-12-06 19:05",
 "The Trade Matchmaker replaces the 5-like limit on trade ideas in My Blueprint: one deal at a time, swipe right for Match me or left for No thanks, unlimited private likes, a shelf of Interested, Passed and Matches (each with Open in Trade Compare, Send as an offer and Talk it over), You've been matched when you both want the same deal and So close when you both want different versions built on the same two players. A deal drops off the moment a player or pick in it changes teams. Up to 50 cards each, refilled within minutes of your taps; a List switch on computers."
+],
+[
+"2026-12-07 15:25",
+"Trade Matchmaker shelf: each deal under Interested, Passed and Matches folds to one line (team, grades, who gets whom); tap to open it for the buttons, plus Expand all / Collapse all."
 ]
 ]
