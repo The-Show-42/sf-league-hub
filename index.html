@@ -782,7 +782,7 @@ svg.crm{width:1.05em;height:1.16em;vertical-align:-.2em;margin-right:.32em;flex:
 .crb-m{position:relative;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;align-self:start}
 .crb-m span{background:rgba(255,255,255,.16);padding:3px 9px;border-radius:999px}
 .crb.lt .crb-m span{background:rgba(0,0,0,.1)}
-.crb-m .crb-sf{background:rgba(255,255,255,.92);color:#0b1f3a;font-weight:700}
+.crb-p .crb-sf{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#0b1f3a;font-weight:700;letter-spacing:.02em;vertical-align:1px}   /* S&F positions beside the MLB position (Show, Dec 11: shorter card top) */
 .crb-m .crb-hof{background:#f2a516;color:#1b1300;font-weight:700}
 .crb-f{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;font-size:14px}
 .crb-o{display:flex;align-items:center;gap:8px;font-weight:600}.crb-o i{width:10px;height:10px;border-radius:50%;background:var(--gold)}.crb-o i.off{background:var(--muted)}
@@ -1417,7 +1417,7 @@ function rsrcShort(kind, k){ const s = rsrcOf(kind, k);
   return s.k === "sf" ? "S&F" : `${s.short}${s.date ? ` (${mdShort(s.date)})` : ""}`; }
 // the live hub loads the outside lists (HarryKnowsBall, Fantrax, RotoWire...) only when someone picks one: rsrc.json
 let rsrcP = null;
-function loadRsrc(){ return rsrcP || (rsrcP = fetch("rsrc.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+function loadRsrc(){ return rsrcP || (rsrcP = fetch("rsrc.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(j => { ["dyn", "red"].forEach(kind => rsrcList(kind).forEach(s => { if (s.lazy && j[kind] && j[kind][s.k]) s.rows = eligRows(j[kind][s.k], 1, 3); })); })
   .catch(e => { rsrcP = null; throw e; })); }
 function rsrcRows(kind, k){ const s = rsrcOf(kind, k);
@@ -2537,7 +2537,7 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); else if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("ph-tap")) { e.preventDefault(); e.target.click(); } else if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.tx) { e.preventDefault(); openTrade(e.target.dataset.tx); } else if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.cmvp) { e.preventDefault(); openPop(cmvpExplain(e.target.dataset.cmvp)); } else if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.h2h) { e.preventDefault(); const [a, b] = e.target.dataset.h2h.split("|"); openH2H(a, b); } });
 // ---------- trade explanation pop-up (data: paths.json, loaded on first use) ----------
 let PATHS = null, pathsP = null;
-function loadPaths(){ return pathsP || (pathsP = fetch("paths.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PATHS = j)).catch(e => { pathsP = null; throw e; })); }
+function loadPaths(){ return pathsP || (pathsP = fetch("paths.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PATHS = j)).catch(e => { pathsP = null; throw e; })); }
 const f1 = x => (Math.round(x * 10) / 10).toFixed(1);
 const txPct = w => Math.round(w * 100) + "%";
 const fdate = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}); };
@@ -2653,8 +2653,8 @@ function lgmvpCard(g, i){
 
 // ---------- extras (extra.json: awards, schedule swap, category DNA, pickups; pvals.json: every player's value path) ----------
 let EX = null, exP = null, PV = null, pvP = null;
-function loadExtra(){ return exP || (exP = fetch("extra.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (EX = j)).catch(e => { exP = null; throw e; })); }
-function loadPV(){ return pvP || (pvP = fetch("pvals.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PV = j)).catch(e => { pvP = null; throw e; })); }
+function loadExtra(){ return exP || (exP = fetch("extra.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (EX = j)).catch(e => { exP = null; throw e; })); }
+function loadPV(){ return pvP || (pvP = fetch("pvals.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PV = j)).catch(e => { pvP = null; throw e; })); }
 const needEX = () => { if (EX) return true; const r0 = ROUTE; loadExtra().then(() => { if (ROUTE === r0) rerender(true); }).catch(() => {}); return false; };
 const xRec = r => `${r[0]}-${r[1]}-${r[2]}`;
 const xName = k => k.startsWith("~") ? k.slice(1) : (T[k] ? T[k].owner : k);
@@ -3030,7 +3030,7 @@ async function saveShot(btn){
 }
 // ---------- The S&F Gazette (gazette.json) ----------
 let GZ = null, gzP = null;
-function loadGZ(){ return gzP || (gzP = fetch("gazette.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (GZ = j)).catch(e => { gzP = null; throw e; })); }
+function loadGZ(){ return gzP || (gzP = fetch("gazette.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (GZ = j)).catch(e => { gzP = null; throw e; })); }
 const GZMON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const gzLabel = x => x.type === "preview" ? `${x.y} season preview` : x.type === "month" ? `${x.y} off-season &middot; ${GZMON[+x.m.slice(5) - 1]}` : x.type === "playoff" ? `${x.y} &middot; Week ${x.w} &middot; ${esc(x.tag)}` : `${x.y} &middot; Week ${x.w}`;
 const gzFile = x => x.type === "preview" ? `SF-Gazette-${x.y}-Season-Preview.png` : x.type === "month" ? `SF-Gazette-${x.m}-Off-Season.png` : `SF-Gazette-${x.y}-Week-${x.w}.png`;
@@ -3164,7 +3164,7 @@ function vKeepers(){
 }
 // ---------- Draft Analyzer (#draft-analyzer, data: draft_an.json from fb/draft/analyze.py) ----------
 let DA = null, daP = null;
-function loadDA(){ return daP || (daP = fetch("draft_an.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DA = j.picks ? {night: j} : j)).catch(e => { daP = null; throw e; })); }
+function loadDA(){ return daP || (daP = fetch("draft_an.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DA = j.picks ? {night: j} : j)).catch(e => { daP = null; throw e; })); }
 const daGain = g => g > 0 ? `<span class="up">+${g}</span>` : g < 0 ? `<span class="down">${g}</span>` : "0";
 const daGc = g => g[0] === "A" ? "gA" : g[0] === "B" ? "gB" : g[0] === "C" ? "gC" : "gD";
 const daRow = (r, mine) => `<tr class="${r.tag ? "da-" + r.tag : ""}"><td>${r.lab}</td><td class="l">${plBtn(r.n, r.mlb, r.pos, /SP|RP/.test(r.pos) ? "Pitcher" : "Hitter")}${r.tag ? ` <span class="pill da-t-${r.tag}">${r.tag === "steal" ? "Steal" : "Reach"}</span>` : ""}<span class="da-sub">${esc([r.pos, r.mlb, r.age ? "age " + r.age : ""].filter(Boolean).join(" · "))}</span>${mine && r.orig !== r.k ? `<span class="da-sub">pick from ${esc(r.orig)}</span>` : ""}</td>${mine ? "" : `<td>${tag(r.k)}${r.orig !== r.k ? `<small class="da-from">from ${esc(r.orig)}</small>` : ""}</td>`}<td>${r.br ?? "NR"}</td><td>${daGain(r.gain)}</td><td>${r.proj == null ? "&mdash;" : r.proj.toFixed(1)}</td></tr>`;
@@ -3237,7 +3237,7 @@ function daNight(){
       <p class="foot pad"><b>Board:</b> every ranked player who wasn't kept, ordered the way the Trade Analyzer values players (60% S&amp;F dynasty rank, 40% S&amp;F 2027 rank). <b>Spots:</b> the pick number among live picks minus his place on that board, capped at 60 either way; a player nobody ranked counts as &minus;60. Twenty-four spots either way (two rounds) is a steal or a reach. <b>2027 value:</b> his 2027 Steamer projection in S&amp;F value points, the same number the power rankings use. <b>Team grade:</b> half spots gained per pick, half projected 2027 value added, each against the rest of the league.</p></section>`;
 }
 let PW = null, pwP = null;
-function loadPW(){ return pwP || (pwP = fetch("power.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { for (const t of Object.values(j.kc || {})) eligRows(t.pl, 0, 1); return (PW = j); }).catch(e => { pwP = null; throw e; })); }
+function loadPW(){ return pwP || (pwP = fetch("power.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { for (const t of Object.values(j.kc || {})) eligRows(t.pl, 0, 1); return (PW = j); }).catch(e => { pwP = null; throw e; })); }
 const pwNm = n => n.replace(/\s*\((Batter|Pitcher)\)$/, "");
 function pwCard(k){
   const r = PW.rows.find(x => x.k === k), f1_ = v => v == null ? "&mdash;" : v.toFixed(1);
@@ -3297,7 +3297,7 @@ function xMeterHome(){
     <div class="pad"><div class="dl-hm">${H.teams.map(([k, v, o]) => `<div><span class="dv ${DLV[v]}">${v}</span>${who(nm(k))}<b>${Math.round(100 * o)}%</b></div>`).join("")}</div>
     ${mov.length ? `<p class="dl-hmv"><b>Biggest moves this week:</b> ${mov.map(([k, , , d]) => `${who(nm(k))} <span class="${d > 0 ? "up" : "dn"}">${d > 0 ? "&#9650;" : "&#9660;"} ${Math.abs(Math.round(100 * d))}</span>`).join(" &middot; ")}</p>` : ""}<p style="margin:8px 0 0"><a class="mlink" href="#deadline">Open The Deadline Meter &rarr;</a></p></div></section>`;
 }
-function loadDL(){ return dlP || (dlP = fetch("deadline.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DL = j)).catch(e => { dlP = null; throw e; })); }
+function loadDL(){ return dlP || (dlP = fetch("deadline.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DL = j)).catch(e => { dlP = null; throw e; })); }
 const DLV = {"Buy": "dv-b", "Lean buy": "dv-lb", "Stand pat": "dv-sp", "Lean sell": "dv-ls", "Sell": "dv-s"};
 function vDeadline(){
   const H = `<div class="sec-head"><div><h1>The Deadline Meter</h1><p>Buy, sell or stand pat, updated every week of the season up to the August 1 sell-by date. Each week the meter plays out the rest of the regular season thousands of times from each team&rsquo;s real weeks and real schedule, then makes the call. Pick any week of any season to see what it said then; every finished season is graded on what happened.</p></div></div>`;
@@ -3347,7 +3347,7 @@ function vDeadline(){
     ${calls}`;
 }
 let HOF = null, hofP = null;
-function loadHOF(){ return hofP || (hofP = fetch("hof.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (HOF = j)).catch(e => { hofP = null; throw e; })); }
+function loadHOF(){ return hofP || (hofP = fetch("hof.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (HOF = j)).catch(e => { hofP = null; throw e; })); }
 const hofW = n => ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"][n] || String(n);
 const hofCap = t => t[0].toUpperCase() + t.slice(1), hofTimes = n => n === 1 ? "once" : n === 2 ? "twice" : hofW(n) + " times", hofAnd = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const hofName = r => r.g === "m" ? xName(r.n) : r.n;
@@ -3509,7 +3509,7 @@ function plHardware(n, clean, ring, mvps){
 }
 // franchise award pop-up: the five most valuable hitters (pitchers) on that final roster each year he won (site/mvpx.json from tg/mgr.py)
 let MX = null, mxP = null;
-function loadMX(){ return mxP || (mxP = fetch("mvpx.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (MX = j)).catch(e => { mxP = null; throw e; })); }
+function loadMX(){ return mxP || (mxP = fetch("mvpx.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (MX = j)).catch(e => { mxP = null; throw e; })); }
 const hwStrip = x => x.replace(/\s*\((Batter|Pitcher)\)$/, "");
 function hwFranchise(G, n){
   const won = plMvps(n).filter(m => m[2] === G).sort((a, b) => a[0] - b[0]), lab = G === "B" ? "Franchise MVP" : "Franchise Cy Young", kind = G === "B" ? "hitters" : "pitchers";
@@ -3580,7 +3580,7 @@ function gSearch(raw){
 }
 // ---------- player stat pop-up (data: stats.json, loaded on first use) ----------
 let PST = null, pstP = null;
-function loadStats(){ return pstP || (pstP = fetch("stats.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PST = j)).catch(e => { pstP = null; throw e; })); }
+function loadStats(){ return pstP || (pstP = fetch("stats.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (PST = j)).catch(e => { pstP = null; throw e; })); }
 const plNorm = s => String(s).replace(/\s*\((batter|pitcher)\)\s*$/i, "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[.']/g, "").replace(/\b(jr|sr|ii|iii|iv)\b/g, "").replace(/[^a-z]+/g, " ").trim();
 const TEAMFIX = {AZ:"ARI", CHW:"CWS", KCR:"KC", SDP:"SD", SFG:"SF", TBR:"TB", WSN:"WSH", WAS:"WSH", OAK:"ATH",
   Diamondbacks:"ARI", "D-backs":"ARI", Braves:"ATL", Orioles:"BAL", "Red Sox":"BOS", Cubs:"CHC", "White Sox":"CWS", Reds:"CIN", Guardians:"CLE", Rockies:"COL", Tigers:"DET",
@@ -3608,7 +3608,7 @@ function plRanks(name){
 // ---------- split drill-down (Show, Nov 29 / Dec 5, queue 11): tap a season in the player card for its splits ----------
 // site/splits.json (tg/splits.py from the MLB pull) loads the first time a card opens; same columns as the season row.
 let SPL = null, SPL_IDS = null, splP = null;
-function loadSpl(){ return splP || (splP = fetch("splits.json?v=202612110136", {cache: "no-cache"}).then(r => r.ok ? r.json() : {p: {}}).then(j => { SPL = j; SPL_IDS = new Set(Object.keys(j.p || {})); return j; }).catch(() => { splP = null; SPL = {p: {}}; SPL_IDS = new Set(); return SPL; })); }
+function loadSpl(){ return splP || (splP = fetch("splits.json?v=202612110153", {cache: "no-cache"}).then(r => r.ok ? r.json() : {p: {}}).then(j => { SPL = j; SPL_IDS = new Set(Object.keys(j.p || {})); return j; }).catch(() => { splP = null; SPL = {p: {}}; SPL_IDS = new Set(); return SPL; })); }
 const splHas = (id, g, y) => !!(SPL && id && SPL.p[id] && SPL.p[id][g] && SPL.p[id][g][y]);
 const SPL_ROWS = [["preas", "First half"], ["posas", "Second half"], ["h", "Home"], ["a", "Away"], ["vl", "vs lefties"], ["vr", "vs righties"],
   ["m3", "March"], ["m4", "April"], ["m5", "May"], ["m6", "June"], ["m7", "July"], ["m8", "August"], ["m9", "September"], ["m10", "October"]];
@@ -3690,7 +3690,7 @@ const TEAMC = {AZ:["#A71930","#E3D4AD","Arizona Diamondbacks"], ATL:["#13274F","
 const CRT = t => { t = String(t || "").replace(/\*$/, "").trim(); const a = {ARI:"AZ", OAK:"ATH", WAS:"WSH", WSN:"WSH", CHW:"CWS", KCR:"KC", SDP:"SD", SFG:"SF", TBR:"TB", FLA:"MIA", ANA:"LAA", LA:"LAD"}[t] || t;
   if (TEAMC[a]) return a; const f = Object.entries(TEAMC).find(([k, v]) => v[2] === t || v[2].endsWith(" " + t) || (t.length > 4 && v[2].includes(t))); return f ? f[0] : ""; };
 let CREST = null, crestP = null, CRW = new Map();
-function loadCrest(){ return crestP || (crestP = fetch("crest.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+function loadCrest(){ return crestP || (crestP = fetch("crest.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then(j => { CREST = j; if (!HOF) loadHOF().catch(() => {}); if (APIOK) wireLoad().then(() => { crestWire(); rerender(true); }).catch(() => {}); return CREST; }).catch(() => { crestP = null; })); }
 function crestWire(){   // the newest League Wire move per player, if it came after the last crest pull
   CRW = new Map(); const asof = (CREST && CREST.asof) || "";
@@ -3715,7 +3715,9 @@ const crRib = (c1, c2) => crCon(c1, c2) >= 4.5 ? c1 : (crCon("#ffffff", c2) > cr
 const CRW_EM = {M: .66, W: .78, I: .26, J: .44, L: .46, F: .46, E: .47, T: .47};
 const crSize = ini => Math.round(Math.min(58, 68 / ([...ini].reduce((a, c) => a + (CRW_EM[c] || .52), 0) + .06 * (ini.length - 1))));
 let crN = 0;
+const CREST_MINI = false;
 function crestMini(name, team){
+  if (!CREST_MINI) return "";   // Show, Dec 11: lists show names only; the full crest stays on player pages, pop-ups, My Board and Wrapped
   const o = crestInfo(name, team); if (!o) return ""; const [c1, c2] = TEAMC[o.team];
   return `<svg class="crm" viewBox="0 0 120 132" aria-hidden="true"><path d="M60 4 106 18v40c0 32-21 52-46 62C35 110 14 90 14 58V18z" fill="${c2}"/><path d="M60 14 98 26v33c0 26-17 43-38 52C39 102 22 85 22 59V26z" fill="${c1}"/><text x="60" y="60" dominant-baseline="central" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="50" fill="${crInk(c1, c2)}">${esc(crIni(name))}</text></svg>`; }
 function crestBig(name, o){
@@ -3748,8 +3750,8 @@ function crestBand(name, team, opt){
   const own = opt.own !== undefined ? opt.own : ((cache.players || []).find(r => r.name === name) || {}).mgr || "";
   return `<div class="crb${light ? " lt" : ""}" style="--c1:${c1};--c2:${c2}">
     <div class="crb-h">${o.no && o.st !== "R" ? `<div class="crb-n" aria-hidden="true">${esc(o.no)}</div>` : ""}<div class="crb-c">${crestBig(name, o)}</div>
-      <p class="crb-p">${posL}</p><p class="crb-nm">${esc(clean)}${opt.na || ""}</p>
-      <div class="crb-m"><span>${stTxt}</span>${age ? `<span>Age ${age}</span>` : ""}${bt ? `<span>${bt}</span>` : ""}${opt.sf ? `<span class="crb-sf">S&amp;F: ${esc(opt.sf)}</span>` : ""}${opt.hof ? `<span class="crb-hof">&#9733;&#xFE0E; S&amp;F Hall of Fame &middot; Class of ${esc(opt.hof)}</span>` : ""}</div></div>
+      <p class="crb-p">${posL}${opt.sf ? `<span class="crb-sf">S&amp;F: ${esc(opt.sf)}</span>` : ""}</p><p class="crb-nm">${esc(clean)}${opt.na || ""}</p>
+      <div class="crb-m"><span>${stTxt}</span>${age ? `<span>Age ${age}</span>` : ""}${bt ? `<span>${bt}</span>` : ""}${opt.hof ? `<span class="crb-hof">&#9733;&#xFE0E; S&amp;F Hall of Fame &middot; Class of ${esc(opt.hof)}</span>` : ""}</div></div>
     <div class="crb-f"><span class="crb-o"><i${own ? "" : ' class="off"'}></i>${own ? `On ${esc(own)}'s roster${two ? ", both halves" : ""}` : "Not on an S&amp;F roster"}</span><span class="crb-l">${links}</span>${opt.acts ? `<span class="crb-a">${opt.acts}</span>` : ""}</div></div>`; }
 const plBtn = (name, team, pos, type) => `<button type="button" class="pl" data-pl="${esc(JSON.stringify([name, team || "", pos || "", type || ""]))}">${crestMini(name, team)}${esc(name)}</button>${naTag(name, team, type || (/^(SP|RP|P)(,|\/|$)/.test(String(pos || "")) ? "Pitcher" : ""))}`;
 function openTrade(id){
@@ -3939,7 +3941,7 @@ function draftNeeds(key, year, label){
 }
 // ---------- Season Dashboard (data: season.json, built by fb/season/dash.py from the weekly Yahoo crawl) ----------
 let SD = null, sdP = null;
-function loadSD(){ return sdP || (sdP = Promise.all([fetch("season.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }), loadSty(), loadExtra()]).then(([j]) => (SD = j)).catch(e => { sdP = null; throw e; })); }
+function loadSD(){ return sdP || (sdP = Promise.all([fetch("season.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }), loadSty(), loadExtra()]).then(([j]) => (SD = j)).catch(e => { sdP = null; throw e; })); }
 const sdRec = r => `${r[0]}-${r[1]}-${r[2]}`;
 const sdPct = x => x.toFixed(3).replace(/^0/, "");
 const sdSign = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "&minus;" : "") + Math.abs(x).toFixed(d);
@@ -4078,7 +4080,7 @@ function sdCareer(){
 }
 // ---------- Draft History (data: draft_history.json, loaded on first visit) ----------
 let DHD = null, dhP = null;
-function loadDH(){ return dhP || (dhP = fetch("draft_history.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DHD = j)).catch(e => { dhP = null; throw e; })); }
+function loadDH(){ return dhP || (dhP = fetch("draft_history.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (DHD = j)).catch(e => { dhP = null; throw e; })); }
 function vDraftHist(){
   if (!DHD) { loadDH().then(() => { if (ROUTE === "draft-history") rerender(true); }).catch(() => { const b = $("dhBody"); if (b) b.innerHTML = `<p class="empty">The draft history didn't load. Check your connection and refresh.</p>`; });
     return `<div class="sec-head"><div><h1>Draft History</h1><p>How every manager drafts, from every live pick since 2009.</p></div></div><div id="dhBody"><p class="empty">Loading the draft history&hellip;</p></div>`; }
@@ -4235,7 +4237,7 @@ function fillRankings(){
 let SR = null, srP = null;
 /* ---------- Player Stats (data: pstats.json, built by fb/rank/pstats.py): S&F categories by season, sortable, filtered by team and position ---------- */
 let PS = null, psP = null;
-function loadPS(){ return psP || (psP = fetch("pstats.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { eligRows(j.rows, 0, 2); return (PS = j); }).catch(e => { psP = null; throw e; })); }
+function loadPS(){ return psP || (psP = fetch("pstats.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { eligRows(j.rows, 0, 2); return (PS = j); }).catch(e => { psP = null; throw e; })); }
 const PSC = {h: [["PA",0,1],["R",1,1],["H",2,1],["HR",3,1],["RBI",4,1],["SB",5,1],["BB",6,1],["K",7,-1],["AVG",8,1],["OBP",9,1]],
              p: [["IP",0,1],["W",1,1],["H",2,-1],["BB",3,-1],["K",4,1],["ERA",5,-1],["WHIP",6,-1],["K/9",7,1],["BSV",8,-1],["SV+H",9,1]]};
 const PSPOS = {h: ["All","C","1B","2B","3B","SS","OF","DH"], p: ["All","SP","RP"]};
@@ -4383,7 +4385,7 @@ document.addEventListener("keydown", e => { if (ROUTE !== "myboard" || !MB.pair 
 (window.FYQ = window.FYQ || []).push(() => { if (!TOK || !APIOK) return []; if (!MB.picks.dyn) { mbLoad().then(p => { if (p && ROUTE === "home") rerender(true); }); return []; }
   const day = new Date().toDateString(), n = [...MB.picks.dyn, ...MB.picks.red].filter(p => p.at && new Date(p.at).toDateString() === day).length;
   return n >= 10 ? [] : [{icon: "&#9878;&#xFE0E;", text: n ? `My Board: ${10 - n} more picks today` : "My Board: 10 quick picks today", href: "#myboard"}]; });
-function loadSR(){ return srP || (srP = fetch("ranks.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SR = j)).catch(e => { srP = null; throw e; })); }
+function loadSR(){ return srP || (srP = fetch("ranks.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SR = j)).catch(e => { srP = null; throw e; })); }
 const srNm = n => esc(String(n).replace(" (Batter)", "")).replace(/ \(Pitcher\)$/, " <small>pitcher</small>");
 const srF1 = v => { v = Math.round(v * 10) / 10; return (v > 0 ? "+" : v < 0 ? "&minus;" : "") + Math.abs(v).toFixed(1); };
 // round each part to one decimal so the parts add up exactly to the rounded total (largest remainder)
@@ -4569,7 +4571,7 @@ function vDesk(){
 let BOOK = null;   // the record book; on the hub site it loads after the first screen (book_site.json), in the artifact it is inline
 const BOOK_N = 841;   // how many trades the book holds, for Home before the book arrives
 let bookP = null;
-function loadBook(){ return BOOK ? Promise.resolve(BOOK) : bookP || (bookP = fetch("book_site.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (BOOK = j)).catch(e => { bookP = null; throw e; })); }
+function loadBook(){ return BOOK ? Promise.resolve(BOOK) : bookP || (bookP = fetch("book_site.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (BOOK = j)).catch(e => { bookP = null; throw e; })); }
 const L = LEAGUE_;
 const PH = {"Show":"img/m/Show.jpg?v=58cc3733","Mosby":"img/m/Mosby.jpg?v=05867497","Justin":"img/m/Justin.jpg?v=2f74dbf9","John":"img/m/John.jpg?v=23ac631c","Doug":"img/m/Doug.jpg?v=a36af3cf","Carter":"img/m/Carter.jpg?v=3391b766","Morgan":"img/m/Morgan.jpg?v=302e35ad","Guy":"img/m/Guy.jpg?v=d972b96c","Travis":"img/m/Travis.jpg?v=366e7dd5","Preston":"img/m/Preston.jpg?v=c37463eb","Micah":"img/m/Micah.jpg?v=a5983192","Paul":"img/m/Paul.jpg?v=4282058c","logo":"img/m/logo.png?v=a02fbeb5","banner":"img/m/banner.png?v=a836b36f"};
 const ext = u => `href="${esc(u)}" target="_blank" rel="noopener"`;
@@ -4657,8 +4659,8 @@ function openKeeper(key, y, name, how){
 }
 // ---------- keeper value: the full MLB season behind a keeper's value points (data: keeper_lines.json) ----------
 let KVL = null, kvlP = null, XL = null, xlP = null;
-function loadXL(){ return xlP || (xlP = fetch("season_lines.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (XL = j)).catch(e => { xlP = null; throw e; })); }
-function loadKVL(){ return kvlP || (kvlP = fetch("keeper_lines.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (KVL = j)).catch(e => { kvlP = null; throw e; })); }
+function loadXL(){ return xlP || (xlP = fetch("season_lines.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (XL = j)).catch(e => { xlP = null; throw e; })); }
+function loadKVL(){ return kvlP || (kvlP = fetch("keeper_lines.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (KVL = j)).catch(e => { kvlP = null; throw e; })); }
 const kvBtn = (key, mode, items, label) => `<button type="button" class="pl" data-kvb="${esc(JSON.stringify({k: key, m: mode, i: items}))}">${!label || label === items[0][0] ? crestMini(items[0][0], "") : ""}${esc(label || items[0][0])}</button>`;
 function kvBlock(name, y, v, key, mode, g){
   const b0 = KVL[`${name}|${y}`], b = g && b0 && b0.g !== g ? KVL[`${name} (${g === "p" ? "Pitcher" : "Batter"})|${y}`] : b0, d3 = x => x == null ? "&mdash;" : x.toFixed(3).replace(/^0/, ""), ip = o => `${Math.floor(o / 3)}.${o % 3}`;
@@ -4850,7 +4852,7 @@ function vFormerPage(slug){
 }
 // ---------- manager style: aggression, lazy meter, MLB comparison (data: style.json) ----------
 let STY = null, styP = null;
-function loadSty(){ return styP || (styP = fetch("style.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (STY = j)).catch(e => { styP = null; throw e; })); }
+function loadSty(){ return styP || (styP = fetch("style.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (STY = j)).catch(e => { styP = null; throw e; })); }
 const agLabel = v => v >= 75 ? "Gunslinger" : v >= 60 ? "Aggressive" : v > 40 ? "Balanced" : v > 25 ? "Conservative" : "Hands-off";
 const lzLabel = v => v >= 60 ? "Checked out" : v >= 40 ? "Coasting" : v >= 20 ? "Engaged" : "Locked in";
 const meter = (v, cls) => `<span class="meter ${cls}" title="${v}"><i style="--w:${v}%"></i></span>`;
@@ -4886,7 +4888,7 @@ function styleSection(key){
 }
 // ---------- season pop-up: the run and the roster (data: seasons_detail.json, loaded on first use) ----------
 let SDT = null, sdtP = null;
-function loadSeasons(){ return sdtP || (sdtP = fetch("seasons_detail.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SDT = j)).catch(e => { sdtP = null; throw e; })); }
+function loadSeasons(){ return sdtP || (sdtP = fetch("seasons_detail.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SDT = j)).catch(e => { sdtP = null; throw e; })); }
 function openSeason(key, y){
   const show = () => { openPop(seasonCard(key, y)); widenPop(); };
   if (SDT) return show();
@@ -4996,7 +4998,7 @@ function vMethods(){
       "<b>My Board</b> (Players menu) is each manager's own ranking, built one would-you-rather pick at a time from the S&amp;F top 300, with a dynasty board and a 2027 board. It starts from the S&amp;F order and each pick moves both players the way a chess rating does: a pick that goes against the board moves them more, and players with few matchups move more than settled ones. The hub picks each matchup: mostly players close together on your board who haven't been tested much, and every eighth pick a long-range check. A spot counts as settled after about four matchups; each band (top 100, 150, 200, 250, 300) opens once 80% of it is settled, and once the top 100 is settled My Board joins the Ranked by picker on that manager's device. Too close counts as half a win for each; Don't know him moves that player out of the way. Only the owner ever sees his board.",
       "<b>Scouting Reports</b> count every December-to-March trade: trades a winter, the last three winters, busiest month, top partners, and players sold and bought for picks. &ldquo;Going rate&rdquo; is the median price per point of production."]],
     ["m-crests", "Player crests", "sf-rankings", "A shield in each player's MLB team colours, with his initials and number. No photos and no team logos.", [
-      "<b>Where they show.</b> Beside every player named in a list, a table or a deal: rosters, rankings, Player Stats, Trade Compare, trade offers, the Trade Matchmaker, the Trade Log and Trade History, the drafts, the Record Book and My Board. A player's page and pop-up open with the full crest, his number, team, bats and throws, his S&amp;F positions and links to his MLB.com, Baseball Reference and Yahoo pages. Names inside sentences (desk takes, chat, the Gazette) stay plain text.",
+      "<b>Where they show.</b> A player's page and pop-up open with the full crest (tap any player's name in a list), his number, team, bats and throws, his S&amp;F positions and links to his MLB.com, Baseball Reference and Yahoo pages. My Board's pick cards and S&amp;F Wrapped show it too; lists and tables show names only.",
       "<b>Kept current.</b> Every morning the hub pulls every player's number, team and status from MLB's stats feed. A trade, a signing or a player electing free agency shows sooner for every player the League Wire follows (S&amp;F rosters, the dynasty top 300 and the top prospects): it checks MLB's moves every 20 minutes and the crest follows it. A traded player keeps his old number until MLB lists the new one.",
       "<b>Free agents</b> keep their last team's colours with &ldquo;Free agent&rdquo; on the ribbon. <b>Retired players</b> keep their last team's colours with RETIRED and no number, since most wore more than one. A prospect with no MLB number gets his initials only. Two players who share a name only get a crest where the hub knows which team he's on.",
       "<b>The links:</b> MLB.com by MLB's player id, Baseball Reference by the free Chadwick player register, and Yahoo by the hub's own Yahoo history; a player Yahoo never listed in S&amp;F gets no Yahoo link."]],
@@ -5051,7 +5053,7 @@ function vHistory(){
 }
 let RULES = null, rulesP = null;   // the live hub loads the rulebook when Rules opens (rules.json)
 function vRules(){
-  if (!RULES) { rulesP = rulesP || fetch("rules.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { RULES = j; if (ROUTE === "rules") rerender(true); }).catch(() => { rulesP = null; });
+  if (!RULES) { rulesP = rulesP || fetch("rules.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { RULES = j; if (ROUTE === "rules") rerender(true); }).catch(() => { rulesP = null; });
     return `<div class="sec-head"><div><h1>Constitution &amp; Bylaws</h1></div></div><p class="empty">Loading&hellip;</p>`; }
   const R = RULES, FB = "https://www.facebook.com/groups/430643753618118/posts/";
   const fmt = d => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}); };
@@ -5070,7 +5072,7 @@ function vRules(){
 let CHANGES = null, chP = null;   // [Central time "YYYY-MM-DD HH:MM", what changed]; the live hub loads it with Resources (changelog.json)
 const clDay = w => new Date(w.slice(0, 10) + "T12:00:00").toLocaleDateString("en-US", {month: "short", day: "numeric"});
 function changeLog(){
-  if (!CHANGES) { chP = chP || fetch("changelog.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { CHANGES = j; if (ROUTE === "resources") rerender(true); }).catch(() => { chP = null; });
+  if (!CHANGES) { chP = chP || fetch("changelog.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => { CHANGES = j; if (ROUTE === "resources") rerender(true); }).catch(() => { chP = null; });
     return `<section class="panel" id="changelog"><h2 class="panel-h">Hub change log</h2><p class="empty">Loading&hellip;</p></section>`; }
   const nowCT = new Date().toLocaleString("sv-SE", {timeZone: "America/Chicago"}).slice(0, 16);
   const byDay = {}; CHANGES.filter(x => x[0] <= nowCT).sort((a, b) => b[0].localeCompare(a[0])).forEach(([t, txt]) => (byDay[t.slice(0, 10)] = byDay[t.slice(0, 10)] || []).push([t.slice(11), txt]));
@@ -5163,7 +5165,7 @@ function vPlaybook(){
       <li><b>Picks stay even:</b> each team gives as many picks as it gets, year by year. Trade Compare won't let you send until they're even and tells you what's missing.</li>
       <li><b>Offers stay open</b> until someone answers, you cancel it, a player in it is traded elsewhere (it cancels itself and both sides are told), or keepers come due Mar 1.</li>
       <li><b>Talk first:</b> "Talk it over" in Trade Compare drops the deal into a private chat. Anyone you send it to can tap <b>Open in Trade Compare</b> to load it.</li></ul>`) + pbCoach())}
-  ${G("numbers", 2, "Read the numbers", "Cheat sheet", `<p class="pad pb-lead">Five numbers run the whole hub. Here's what each one means and what counts as good.</p>${CHEAT()}` + more(`<p><b>Why a player can look different on two pages:</b> S&amp;F value is what already happened; the projection is next year. A player can have a big 2026 and a smaller 2027 projection (age, playing time), or the other way around.</p><p><b>Build your own ranking:</b> Players › My Board shows two players at a time; tap the one you'd rather have. Your board grows from the top 100 up to 300, and once it's settled you can rank every tool by it. Only you see it.</p><p>Every number explained, with the math: <a href="#methods">How the Numbers Work</a>.</p><p><b>The crest beside a name:</b> every player carries a shield in his MLB team's colours with his initials and number. Tap him for the full card: his team, number, bats and throws, his S&amp;F positions and links to his MLB.com, Baseball Reference and Yahoo pages. It changes when he does: a trade, a signing or free agency shows within the hour, a new number by the next morning.</p>${wrOpen() ? `<p><b>S&amp;F Wrapped:</b> Season › S&amp;F Wrapped 2026 tells your season as a story you tap through: your record, your week-by-week climb, your category fingerprint, your MVP and trades, your rival and your persona, then League Wrapped and the Wrappies. Post it to League Chat or save the picture from the last card.</p>` : ""}<p><b>Dig into a player:</b> tap any player's name for his card, then tap a season in the stats table for that year's splits: halves, home and away, against lefties and righties, and by month.</p><p><b>Second opinions:</b> the S&amp;F Rankings page shows HarryKnowsBall beside our dynasty list and RotoWire beside our 2027 list, and every ranked list has a Ranked by picker for the outside lists.</p>`))}
+  ${G("numbers", 2, "Read the numbers", "Cheat sheet", `<p class="pad pb-lead">Five numbers run the whole hub. Here's what each one means and what counts as good.</p>${CHEAT()}` + more(`<p><b>Why a player can look different on two pages:</b> S&amp;F value is what already happened; the projection is next year. A player can have a big 2026 and a smaller 2027 projection (age, playing time), or the other way around.</p><p><b>Build your own ranking:</b> Players › My Board shows two players at a time; tap the one you'd rather have. Your board grows from the top 100 up to 300, and once it's settled you can rank every tool by it. Only you see it.</p><p>Every number explained, with the math: <a href="#methods">How the Numbers Work</a>.</p><p><b>Player crests:</b> tap any player's name for his card, headed by a shield in his MLB team's colours with his initials and number, plus his team, bats and throws, his S&amp;F positions and links to his MLB.com, Baseball Reference and Yahoo pages. It changes when he does: a trade, a signing or free agency shows within the hour, a new number by the next morning.</p>${wrOpen() ? `<p><b>S&amp;F Wrapped:</b> Season › S&amp;F Wrapped 2026 tells your season as a story you tap through: your record, your week-by-week climb, your category fingerprint, your MVP and trades, your rival and your persona, then League Wrapped and the Wrappies. Post it to League Chat or save the picture from the last card.</p>` : ""}<p><b>Dig into a player:</b> tap any player's name for his card, then tap a season in the stats table for that year's splits: halves, home and away, against lefties and righties, and by month.</p><p><b>Second opinions:</b> the S&amp;F Rankings page shows HarryKnowsBall beside our dynasty list and RotoWire beside our 2027 list, and every ranked list has a Ranked by picker for the outside lists.</p>`))}
   ${G("keepers", 3, "Set keepers &amp; trade tiers", "30-second version", steps([
     `<p><b>Star your 8 keepers</b> (plus up to 2 NA prospects) in My Team › Keepers &amp; Tiers. Only you can see them, and you can change them until keepers are due <b>Mon Mar 1, 12:01 AM CT</b>.</p><p>${pbBtn("setup", "Keepers &amp; Tiers")}</p>`,
     `<p><b>Give players a tier.</b> Tier 1 never gets offered; Tier 4 is your sale rack. Leave a player at — if he's not for sale.</p>`,
@@ -6028,7 +6030,7 @@ async function wnPop(){
   if (wnBusy || !ME || !TOK || !MEOK || ROUTE !== "home" || $("popBack")) return;
   wnBusy = true;
   try {
-    if (!CHANGES) { chP = chP || fetch("changelog.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (CHANGES = j)).catch(() => { chP = null; }); await chP; }
+    if (!CHANGES) { chP = chP || fetch("changelog.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (CHANGES = j)).catch(() => { chP = null; }); await chP; }
     if (!CHANGES || ROUTE !== "home" || $("popBack")) return;
     const seen = wnSeen(), list = CHANGES.filter(x => x[2] && x[2].wn && x[0] > seen).sort((a, b) => a[0].localeCompare(b[0]));
     if (!list.length) return;
@@ -6833,7 +6835,7 @@ function agreedWhen(){ if (INSTANT) return "within a few minutes";
 const STLAB = {open: "Open", get agreed(){ return `Agreed: official now; goes on rosters ${agreedWhen()}${INSTANT ? "" : " (updates run hourly, 7 AM to 9 PM)"}`; }, passed: "Passed", canceled: "Canceled", closed: "Closed when keepers came due", logged: "Done: on the Trade Log", voided: "Voided by the commissioner"};
 // ---------- My Blueprint (private: each manager sees only his own, from the hub server) and Scouting Reports (public) ----------
 let BPD = null, BPERR = "", SCT = null, sctP = null;
-function loadSct(){ return sctP || (sctP = fetch("scout.json?v=202612110136", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SCT = j)).catch(e => { sctP = null; throw e; })); }
+function loadSct(){ return sctP || (sctP = fetch("scout.json?v=202612110153", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(j => (SCT = j)).catch(e => { sctP = null; throw e; })); }
 const bpNum = v => (v > 0 ? "+" : v < 0 ? "&minus;" : "") + Math.abs(v).toFixed(1);
 const bpList = a => a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 const bpGr = g => `<b class="bp-gr${/^A/.test(g) ? " a" : ""}">${g}</b>`;
@@ -7818,7 +7820,7 @@ else setStatus(false, "Rosters, ranks, picks and trades as of " + DATA.asOf);
 // 15 minutes while it's open) checks version.json: a newer hub reloads right away, unless something is being typed, then a
 // "tap to refresh" bar waits. Coming back also refreshes the live parts at once (Trade Talk, unread counts, reactions, offers).
 // In the app, pulling down from the top of any page reloads it, like Safari's pull to refresh.
-const BUILD = "202612110136";
+const BUILD = "202612110153";
 let hidAt = 0, updShown = false;
 async function newBuild(){
   try { const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}); if (!r.ok) return false; const j = await r.json(); return !!j.b && j.b !== BUILD; }

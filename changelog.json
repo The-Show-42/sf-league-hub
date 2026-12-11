@@ -977,9 +977,9 @@
 ],
 [
 "2026-12-11 01:35",
-"Player crests: every player now carries a shield in his MLB team's colours with his initials and number, beside his name in rosters, rankings, trades, drafts, the Record Book and My Board. Player pages and pop-ups open with the full crest, his team, number, bats and throws, S&F positions and links to his MLB.com, Baseball Reference and Yahoo pages. Numbers and teams update every morning from MLB, and trades, signings and free agency follow the League Wire.",
+"Player crests: tap any player's name for his card, now headed by a shield in his MLB team's colours with his initials and number, his team, bats and throws, S&F positions and links to his MLB.com, Baseball Reference and Yahoo pages. My Board's pick cards show it too. Numbers and teams update every morning from MLB, and trades, signings and free agency follow the League Wire.",
 {
-"wn": "Player crests: every player now has a shield in his team's colours with his initials and number, and his card links to MLB.com, Baseball Reference and Yahoo. Tap any player to see it.",
+"wn": "Player cards: tap any player's name for his new card, a shield in his team's colours with his initials and number, plus links to MLB.com, Baseball Reference and Yahoo.",
 "go": "#sf-rankings"
 }
 ],
@@ -990,5 +990,9 @@
 [
 "2026-12-11 01:35",
 "The Hot Take Desk answers more clearly and is funnier: plain answer first, real baseball talk when the talk is about real baseball, a full roast when you ask for one (or ask it to help you roast someone), one reply to a burst of messages, and a weekly Roll Call for managers who haven't talked to the desk lately. It no longer posts on its own."
+],
+[
+"2026-12-11 01:55",
+"Player cards: S&F positions sit beside the MLB position, so the top of the card is shorter; the small crests beside names in lists are gone (names only)."
 ]
 ]
