@@ -994,5 +994,9 @@
 [
 "2026-12-11 01:55",
 "Player cards: S&F positions sit beside the MLB position and the player's name is bigger, so the top of the card is shorter; the small crests beside names in lists are gone (names only)."
+],
+[
+"2026-12-11 02:40",
+"Fix: in the iPhone Home Screen app the bottom bar now clears the home bar, so its labels no longer run off the bottom of the screen."
 ]
 ]
