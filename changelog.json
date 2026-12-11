@@ -954,5 +954,41 @@
 [
 "2026-12-08 07:40",
 "Trade Matchmaker: fuller stacks. After the deals at the positions you picked come deals at other positions that still clear both prices (the card says so), and stretch cards now go both ways (selling and buying) and reach 5 points under your price."
+],
+[
+"2026-12-11 01:35",
+"New: My Board (Players menu). Two players at a time from the S&F top 300: tap the one you'd rather have. Every pick builds your own ranking, one board for dynasty and one for 2027 (switch at the top). It grows from your top 100 up to 300, shows where you and the S&F rankings disagree, and once your top 100 is settled it joins the Ranked by picker. Only you see it.",
+{
+"wn": "My Board: pick between two players at a time and the hub builds your own rankings, one board for dynasty and one for 2027. Only you see it. Players › My Board.",
+"go": "#myboard"
+}
+],
+[
+"2026-12-11 01:35",
+"Read receipts in private and group chats: the line under your latest message says Delivered, then Read and the time (or Read by John, Mosby in a group). Not in League Chat or the Trading Block. On unless you turn off Send read receipts (bell menu or How the chat works); off, you don't see anyone else's either.",
+{
+"wn": "Read receipts: private and group chats now show Delivered, then Read, under your latest message. Turn them off with Send read receipts in the bell menu.",
+"go": "#talk"
+}
+],
+[
+"2026-12-09 21:00",
+"What's new: new features now pop up once on your next visit to Home; fixes and small changes stay in this log."
+],
+[
+"2026-12-11 01:35",
+"Player crests: every player now carries a shield in his MLB team's colours with his initials and number, beside his name in rosters, rankings, trades, drafts, the Record Book and My Board. Player pages and pop-ups open with the full crest, his team, number, bats and throws, S&F positions and links to his MLB.com, Baseball Reference and Yahoo pages. Numbers and teams update every morning from MLB, and trades, signings and free agency follow the League Wire.",
+{
+"wn": "Player crests: every player now has a shield in his team's colours with his initials and number, and his card links to MLB.com, Baseball Reference and Yahoo. Tap any player to see it.",
+"go": "#sf-rankings"
+}
+],
+[
+"2026-12-25 07:00",
+"S&F Wrapped 2026: every manager's season as a story you tap through (record, week-by-week climb, category fingerprint, team MVP, trades then and now, rival, persona and a toast from the desk), plus League Wrapped and the ten Wrappies. Post yours to League Chat or save the picture. Season › S&F Wrapped 2026."
+],
+[
+"2026-12-11 01:35",
+"The Hot Take Desk answers more clearly and is funnier: plain answer first, real baseball talk when the talk is about real baseball, a full roast when you ask for one (or ask it to help you roast someone), one reply to a burst of messages, and a weekly Roll Call for managers who haven't talked to the desk lately. It no longer posts on its own."
 ]
 ]
