@@ -1002,5 +1002,9 @@
 [
 "2026-12-11 20:45",
 "Fix: the bottom bar no longer stays shrunk to part of the screen after scrolling a list (it came back to full size only after a reload)."
+],
+[
+"2026-12-11 23:05",
+"My Board ranks you better: every pick you've made now counts the same (early or late), a player only moves as far as your picks prove, the matchups go looking for where each player really belongs, a spot settles when he's been pinned between players you took and passed on, and a new \"How well your board fits you\" line shows how well it has learned your taste. Your picks carry over."
 ]
 ]
