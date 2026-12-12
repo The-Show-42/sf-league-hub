@@ -998,5 +998,9 @@
 [
 "2026-12-11 02:40",
 "Fix: in the iPhone Home Screen app the bottom bar now clears the home bar, so its labels no longer run off the bottom of the screen."
+],
+[
+"2026-12-11 20:45",
+"Fix: the bottom bar no longer stays shrunk to part of the screen after scrolling a list (it came back to full size only after a reload)."
 ]
 ]
