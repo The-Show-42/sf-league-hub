@@ -89,6 +89,14 @@
    "url": "desk"
   },
   {
+   "id": "trade-2027-8",
+   "at": "2026-12-12T21:53:23Z",
+   "kind": "trades",
+   "title": "TRADE ALERT: Morgan and Show",
+   "body": "Morgan gets Jeff Hoffman, 2028 Rd 23 (Show); Show gets Tyler Stephenson, 2028 Rd 23 (Morgan)",
+   "url": "trades"
+  },
+  {
    "id": "dl-2027-keepers-week",
    "at": "2027-02-22T16:00:00Z",
    "kind": "deadlines",
