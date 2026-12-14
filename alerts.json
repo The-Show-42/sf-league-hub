@@ -97,6 +97,14 @@
    "url": "trades"
   },
   {
+   "id": "desk-beef-2026-12-14",
+   "at": "2026-12-14T12:57:34Z",
+   "kind": "desk",
+   "title": "The Hot Take Desk",
+   "body": "Preston has beaten Paul three straight, and they've made seven trades since 2025. Vinnie's Beef is up.",
+   "url": "desk"
+  },
+  {
    "id": "dl-2027-keepers-week",
    "at": "2027-02-22T16:00:00Z",
    "kind": "deadlines",
