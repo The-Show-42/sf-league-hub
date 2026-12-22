@@ -1,6 +1,25 @@
-// S&F League Hub service worker: phone alerts and the Home Screen icon's red number only (no offline caching, so the hub always shows the newest data)
+// S&F League Hub service worker: phone alerts, the Home Screen icon's red number, and (Show, Nov 27) a saved copy of the hub page for
+// a weak or missing signal. Network first, always: the saved copy is used only when the network fails or takes over 4 seconds, so the
+// hub still shows the newest build whenever it can (and its own version check reloads a stale copy once the network is back).
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+const SAVE = "hub-page-v1";
+self.addEventListener("fetch", e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== "GET" || u.origin !== self.location.origin) return;
+  const home = new URL("./", self.registration.scope).pathname;
+  const page = r.mode === "navigate" && (u.pathname === home || u.pathname === home + "index.html"), book = /\/book_site\.json$/.test(u.pathname);
+  if (!page && !book) return;   // everything else goes straight to the network, untouched (a trade graphic opened on its own must never be saved as the hub)
+  const key = page ? new URL("./", self.registration.scope).href : u.origin + u.pathname;
+  const net = fetch(r);
+  // save a copy on the side; waitUntil keeps the worker alive until it's written
+  e.waitUntil(net.then(res => { if (!res.ok) return; const c = res.clone(); return caches.open(SAVE).then(x => x.put(key, c)); }).catch(() => {}));
+  e.respondWith((async () => {
+    const slow = new Promise(ok => setTimeout(ok, 4000)).then(() => caches.match(key)).then(m => m || net);
+    try { return await Promise.race([net, slow]); }
+    catch (x) { const m = await caches.match(key); if (m) return m; throw x; }
+  })());
+});
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data ? e.data.text() : ""}; }
   e.waitUntil(self.registration.showNotification(d.title || "S&F Baseball", {body: d.body || "", tag: d.tag || undefined, icon: "img/app-192.png?v=2", badge: "img/icon-48.png?v=3", data: {url: d.url || ""}}).then(() => iconBadge(d.badge)));
