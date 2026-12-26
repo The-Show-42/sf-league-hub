@@ -1018,5 +1018,9 @@
 [
 "2026-12-21 19:28",
 "The hub opens faster on phones: the first screen no longer waits for the fonts. It also keeps a saved copy, so it still opens on a weak signal or with no signal, and it always shows the newest version when it can reach it."
+],
+[
+"2026-12-26 10:00",
+"S&F Wrapped: Save image on another manager's story now saves his card instead of yours, and it works when you're signed out."
 ]
 ]
