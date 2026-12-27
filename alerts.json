@@ -113,6 +113,14 @@
    "url": "desk"
   },
   {
+   "id": "trade-2027-9",
+   "at": "2026-12-27T18:06:38Z",
+   "kind": "trades",
+   "title": "TRADE ALERT: Morgan and John",
+   "body": "Morgan gets Ezequiel Duran; John gets Nate Pearson",
+   "url": "trades"
+  },
+  {
    "id": "dl-2027-keepers-week",
    "at": "2027-02-22T16:00:00Z",
    "kind": "deadlines",
