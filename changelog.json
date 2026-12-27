@@ -1022,5 +1022,10 @@
 [
 "2026-12-26 10:00",
 "S&F Wrapped: Save image on another manager's story now saves his card instead of yours, and it works when you're signed out."
+],
+[
+"2026-12-27 10:02",
+"The Game Room is open: four quick games a day from our own league history, a new opponent every week, the Sunday Grid and The Perfect Season.",
+{"wn": "The Game Room is open: a new game every day, against a different manager each week.", "go": "#game-room"}
 ]
 ]
