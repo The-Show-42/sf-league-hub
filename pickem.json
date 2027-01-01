@@ -1,0 +1,174 @@
+{
+ "_": "Lockout Pick'em's whole rulebook. The hub page and the hub server both read this file, so changing a rule, a date or a player is one edit here plus a publish (no server deploy). Change points only before anybody has scored.",
+ "title": "Lockout Pick'em",
+ "lock": "2027-01-17T23:59:59-06:00",
+ "remind": "2027-01-17T10:00:00-06:00",
+ "two": {
+  "open": "2027-03-01T00:00:00-06:00",
+  "alert": "2027-03-01T10:00:00-06:00",
+  "close": "2027-03-07T23:59:59-06:00",
+  "share": 0.5
+ },
+ "start": "2026-12-02",
+ "opener": "2027-03-24",
+ "full": "2027-03-25",
+ "span": 186,
+ "last": "2027-09-30",
+ "games": 162,
+ "none": 330,
+ "points": {
+  "first": 10,
+  "backup": 4,
+  "alone": 5,
+  "double": 2,
+  "end": [25, 21, 18, 15, 12, 10, 8, 6, 4, 3, 2, 1],
+  "od": [12, 10, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0],
+  "gl": [12, 10, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0]
+ },
+ "grades": [
+  [85, "A"],
+  [70, "B"],
+  [50, "C"],
+  [30, "D"]
+ ],
+ "players": [
+  {
+   "id": 668227,
+   "name": "Randy Arozarena",
+   "pos": "OF",
+   "last": "SEA",
+   "fits": [
+    ["TOR", "TSN, FanSided and Bleacher Report"],
+    ["HOU", "TSN sleeper"]
+   ]
+  },
+  {
+   "id": 664040,
+   "name": "Brandon Lowe",
+   "pos": "2B",
+   "last": "PIT",
+   "fits": [
+    ["PIT", "TSN and FanSided"],
+    ["PHI", "Bleacher Report"],
+    ["TB", "TSN sleeper"]
+   ]
+  },
+  {
+   "id": 664023,
+   "name": "Ian Happ",
+   "pos": "OF",
+   "last": "CHC",
+   "fits": [
+    ["ATL", "TSN"],
+    ["SEA", "FanSided"],
+    ["CIN", "Bleacher Report"]
+   ]
+  },
+  {
+   "id": 628452,
+   "name": "Raisel Iglesias",
+   "pos": "RP",
+   "last": "ATL",
+   "fits": [
+    ["CHC", "TSN"],
+    ["CWS", "FanSided"],
+    ["LAA", "TSN sleeper"]
+   ]
+  },
+  {
+   "id": 663757,
+   "name": "Trent Grisham",
+   "pos": "OF",
+   "last": "NYY",
+   "fits": [
+    ["PHI", "FanSided"],
+    ["NYY", "FanSided: could return"]
+   ]
+  },
+  {
+   "id": 641487,
+   "name": "J.P. Crawford",
+   "pos": "3B, SS",
+   "last": "SEA",
+   "fits": [
+    ["SEA", "USA Today: he wants to return"]
+   ]
+  },
+  {
+   "id": 543807,
+   "name": "George Springer",
+   "pos": "DH",
+   "last": "TOR",
+   "fits": []
+  },
+  {
+   "id": 605540,
+   "name": "Brandon Woodruff",
+   "pos": "SP",
+   "last": "MIL",
+   "fits": [
+    ["MIL", "USA Today and FanSided"]
+   ]
+  }
+ ],
+ "days": {
+  "2027-02-19": "First spring games",
+  "2027-03-01": "S&F keepers due",
+  "2027-03-10": "2022 lockout ended",
+  "2027-03-14": "S&F draft",
+  "2027-03-18": "1990 lockout ended",
+  "2027-03-24": "Opening Night",
+  "2027-03-25": "Opening Day, 14 games",
+  "2027-05-31": "About 60 games in: MLB's TV deals stretch another year if that many are lost"
+ },
+ "news": "The players have been locked out since Dec 2. Call how it ends.",
+ "odds": {
+  "p": [25, 51, 24],
+  "by": "Kalshi prices on games played in 2027",
+  "src": "reported by SI on Dec 21",
+  "url": "https://www.si.com/prediction-markets/latest-mlb-lockout-update-on-kalshi-paints-grim-picture-for-2027-season-01ma53a2st93"
+ },
+ "sources": {
+  "asof": "Dec 21, 2026",
+  "links": [
+   ["USA Today", "https://sports.yahoo.com/mlb/articles/mlbs-top-56-remaining-free-151600405.html"],
+   ["TSN", "https://www.tsn.ca/mlb/article/arozarena-to-the-blue-jays-best-fits-for-top-remaining-mlb-free-agents-n1-50715816/"],
+   ["FanSided", "https://fansided.com/mlb/randy-arozarena-and-the-top-mlb-free-agents-who-would-ve-signed-before-christmas-and-where"],
+   ["Bleacher Report", "https://bleacherreport.com/articles/25540371-top-mlb-free-agents-remaining-and-updated-landing-spots-lockout-puts-2027-season-doubt"],
+   ["CBS Sports (past stoppages)", "https://www.cbssports.com/mlb/news/mlb-lockout-a-brief-history-of-strikes-and-lockouts-as-baseball-comes-to-a-halt-for-first-time-in-26-years"],
+   ["MLB (schedule)", "https://www.mlb.com/cubs/news/mlb-2027-schedule-released"]
+  ]
+ },
+ "teams": {
+  "ARI": ["Diamondbacks", "#a71930", "NW", "Arizona Diamondbacks"],
+  "ATH": ["Athletics", "#003831", "AW", "Athletics"],
+  "ATL": ["Braves", "#b30f36", "NE", "Atlanta Braves"],
+  "BAL": ["Orioles", "#b83600", "AE", "Baltimore Orioles"],
+  "BOS": ["Red Sox", "#bd3039", "AE", "Boston Red Sox"],
+  "CHC": ["Cubs", "#0e3386", "NC", "Chicago Cubs"],
+  "CWS": ["White Sox", "#27251f", "AC", "Chicago White Sox"],
+  "CIN": ["Reds", "#c6011f", "NC", "Cincinnati Reds"],
+  "CLE": ["Guardians", "#00385d", "AC", "Cleveland Guardians"],
+  "COL": ["Rockies", "#333366", "NW", "Colorado Rockies"],
+  "DET": ["Tigers", "#0c2340", "AC", "Detroit Tigers"],
+  "HOU": ["Astros", "#002d62", "AW", "Houston Astros"],
+  "KC": ["Royals", "#004687", "AC", "Kansas City Royals"],
+  "LAA": ["Angels", "#ba0021", "AW", "Los Angeles Angels"],
+  "LAD": ["Dodgers", "#005a9c", "NW", "Los Angeles Dodgers"],
+  "MIA": ["Marlins", "#00707d", "NE", "Miami Marlins"],
+  "MIL": ["Brewers", "#12284b", "NC", "Milwaukee Brewers"],
+  "MIN": ["Twins", "#002b5c", "AC", "Minnesota Twins"],
+  "NYM": ["Mets", "#002d72", "NE", "New York Mets"],
+  "NYY": ["Yankees", "#0c2340", "AE", "New York Yankees"],
+  "PHI": ["Phillies", "#c8102e", "NE", "Philadelphia Phillies"],
+  "PIT": ["Pirates", "#27251f", "NC", "Pittsburgh Pirates"],
+  "SD": ["Padres", "#4a3728", "NW", "San Diego Padres"],
+  "SEA": ["Mariners", "#005c5c", "AW", "Seattle Mariners"],
+  "SF": ["Giants", "#b93d08", "NW", "San Francisco Giants"],
+  "STL": ["Cardinals", "#b51c36", "NC", "St. Louis Cardinals"],
+  "TB": ["Rays", "#092c5c", "AE", "Tampa Bay Rays"],
+  "TEX": ["Rangers", "#003278", "AW", "Texas Rangers"],
+  "TOR": ["Blue Jays", "#134a8e", "AE", "Toronto Blue Jays"],
+  "WSH": ["Nationals", "#ab0003", "NE", "Washington Nationals"]
+ }
+}

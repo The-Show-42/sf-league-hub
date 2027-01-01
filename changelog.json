@@ -1031,5 +1031,10 @@
 [
 "2026-12-27 14:07",
 "iPhone app: the bottom menu no longer slips down and loses its labels when the phone reports the wrong screen height."
+],
+[
+"2027-01-01 09:04",
+"Lockout Pick'em is open: call where eight free agents sign and how the lockout ends. It's at the top of the Game Room. Date calls lock Sunday, January 17.",
+{"wn": "Lockout Pick'em: call where eight free agents sign and the day the lockout ends. Date calls lock Jan 17.", "go": "#pickem"}
 ]
 ]
